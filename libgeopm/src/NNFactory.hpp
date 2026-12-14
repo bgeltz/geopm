@@ -32,7 +32,7 @@ namespace geopm
             /// @param [in] layers A shared pointer to a vector of DenseLayers
             ///
             /// @return Returns a shared pointer to a LocalNeuralNet instance
-            virtual std::shared_ptr<LocalNeuralNet> createLocalNeuralNet(const std::vector<std::shared_ptr<DenseLayer> > &layers) const = 0;
+            [[nodiscard]] virtual std::shared_ptr<LocalNeuralNet> createLocalNeuralNet(const std::vector<std::shared_ptr<DenseLayer> > &layers) const = 0;
             /// @brief Create a Dense Layer
             ///
             /// @param [in] weights TensorTwoD instance (matrix)
@@ -40,19 +40,19 @@ namespace geopm
             /// @param [in] biases TensorOneD instance (vector)
             ///
             /// @return Returns a shared pointer to the DenseLayer instance
-            virtual std::shared_ptr<DenseLayer> createDenseLayer(const TensorTwoD &weights, const TensorOneD &biases) const = 0;
+            [[nodiscard]] virtual std::shared_ptr<DenseLayer> createDenseLayer(const TensorTwoD &weights, const TensorOneD &biases) const = 0;
             /// @brief Create a TensorTwoD object.
             ///
             /// @param [in] vals Matrix doubles to fill TensorTwoD object
             ///
             /// @return Returns a TensorTwoD instance
-            virtual TensorTwoD createTensorTwoD(const std::vector<std::vector<double> > &vals) const = 0;
+            [[nodiscard]] virtual TensorTwoD createTensorTwoD(const std::vector<std::vector<double> > &vals) const = 0;
             /// @brief Create a TensorOneD object.
             ///
             /// @param [in] vals Vector of doubles to fill TensorOneD object
             ///
             /// @return Returns a TensorOneD instance
-            virtual TensorOneD createTensorOneD(const std::vector<double> &vals) const = 0;
+            [[nodiscard]] virtual TensorOneD createTensorOneD(const std::vector<double> &vals) const = 0;
     };
 }
 

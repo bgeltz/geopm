@@ -26,16 +26,16 @@ namespace geopm
                                const std::string &user_file_path,
                                const std::string &default_file_path,
                                const std::string &hostname);
-            std::set<std::string> signal_names(void) const override;
+            [[nodiscard]] std::set<std::string> signal_names(void) const override;
             /// @return empty set; this IOGroup does not provide any controls.
-            std::set<std::string> control_names(void) const override;
-            bool is_valid_signal(const std::string &signal_name) const override;
+            [[nodiscard]] std::set<std::string> control_names(void) const override;
+            [[nodiscard]] bool is_valid_signal(const std::string &signal_name) const override;
             /// @return false; this IOGroup does not provide any controls.
-            bool is_valid_control(const std::string &control_name) const override;
+            [[nodiscard]] bool is_valid_control(const std::string &control_name) const override;
             /// @return the domain for the provided signal if the signal is valid for this IOGroup, otherwise GEOPM_DOMAIN_INVALID.
-            int signal_domain_type(const std::string &signal_name) const override;
+            [[nodiscard]] int signal_domain_type(const std::string &signal_name) const override;
             /// @return GEOPM_DOMAIN_INVALID; this IOGroup does not provide any controls.
-            int control_domain_type(const std::string &control_name) const override;
+            [[nodiscard]] int control_domain_type(const std::string &control_name) const override;
             int push_signal(const std::string &signal_name, int domain_type, int domain_idx) override;
             /// @brief Should not be called; this IOGroup does not provide any controls.
             ///
@@ -59,13 +59,13 @@ namespace geopm
             void save_control(void) override;
             /// @brief Does nothing; this IOGroup does not provide any controls.
             void restore_control(void) override;
-            std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
-            std::function<std::string(double)> format_function(const std::string &signal_name) const override;
-            std::string signal_description(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<std::string(double)> format_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::string signal_description(const std::string &signal_name) const override;
             /// @throws geopm::Exception there are no controls supported by the ConstConfigIOGroup
-            std::string control_description(const std::string &control_name) const override;
+            [[nodiscard]] std::string control_description(const std::string &control_name) const override;
             /// @return M_SIGNAL_BEHAVIOR_CONSTANT 
-            int signal_behavior(const std::string &signal_name) const override;
+            [[nodiscard]] int signal_behavior(const std::string &signal_name) const override;
             /// @brief Does nothing; this IOGroup does not provide any controls.
             ///
             /// @param save_path this argument is ignored
@@ -74,7 +74,7 @@ namespace geopm
             ///
             /// @param save_path this argument is ignored
             void restore_control(const std::string &save_path) override;
-            std::string name(void) const override;
+            [[nodiscard]] std::string name(void) const override;
             static std::string plugin_name(void);
             static std::unique_ptr<IOGroup> make_plugin(void);
 

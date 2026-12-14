@@ -16,9 +16,9 @@ namespace geopm
             SSTClosGovernorImp(PlatformIO &platform_io, const PlatformTopo &platform_topo);
             virtual ~SSTClosGovernorImp() = default;
             void init_platform_io(void) override;
-            int clos_domain_type(void) const override;
+            [[nodiscard]] int clos_domain_type(void) const override;
             void adjust_platform(const std::vector<double> &clos_by_core) override;
-            bool do_write_batch(void) const override;
+            [[nodiscard]] bool do_write_batch(void) const override;
 
             // No-op if sst-tf is not supported. Mods both tf and cp
             void enable_sst_turbo_prioritization() override;

@@ -74,7 +74,7 @@ TEST_F(DrmGpuTopoTest, ignore_tiles_without_ccs)
     EXPECT_EQ(1, topo.num_gpu());
     EXPECT_EQ(1, topo.num_gpu(GEOPM_DOMAIN_GPU_CHIP));
     EXPECT_THAT(topo.gt_path(0), EndsWith("/gt0"));
-    EXPECT_THROW(topo.gt_path(1), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.gt_path(1)), geopm::Exception);
 }
 
 TEST_F(DrmGpuTopoTest, unbalanced_gpu_chips)
@@ -160,8 +160,8 @@ TEST_F(DrmGpuTopoTest, gpu_affinity_invalid_index)
     DrmGpuTopo topo(m_dir_manager->get_driver_dir());
 
     // Verify invalid GPU index
-    EXPECT_THROW(topo.cpu_affinity_ideal(1), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.cpu_affinity_ideal(1)), geopm::Exception);
 
     // Verify invalid GPU chip index
-    EXPECT_THROW(topo.cpu_affinity_ideal(GEOPM_DOMAIN_GPU_CHIP, 1), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.cpu_affinity_ideal(GEOPM_DOMAIN_GPU_CHIP, 1)), geopm::Exception);
 }

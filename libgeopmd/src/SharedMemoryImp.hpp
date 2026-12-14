@@ -20,11 +20,11 @@ namespace geopm
             SharedMemoryImp &operator=(const SharedMemoryImp &other) = delete;
             /// @brief Retrieve a pointer to the shared memory region.
             /// @return Void pointer to the shared memory region.
-            void *pointer(void) const override;
+            [[nodiscard]] void *pointer(void) const override;
             /// @brief Retrieve the key to the shared memory region.
             /// @return Key to the shared memory region.
-            std::string key(void) const override;
-            size_t size(void) const override;
+            [[nodiscard]] std::string key(void) const override;
+            [[nodiscard]] size_t size(void) const override;
             void unlink(void) override;
             std::unique_ptr<SharedMemoryScopedLock> get_scoped_lock(void) override;
             /// @brief Takes a key and a size and creates

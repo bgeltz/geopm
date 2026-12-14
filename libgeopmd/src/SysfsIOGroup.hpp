@@ -34,14 +34,14 @@ namespace geopm
                          std::shared_ptr<IOUring> batch_reader,
                          std::shared_ptr<IOUring> batch_writer);
             virtual ~SysfsIOGroup();
-            std::set<std::string> signal_names(void) const override;
-            std::set<std::string> control_names(void) const override;
-            bool is_valid_signal(const std::string &signal_name) const override;
-            bool is_valid_signal_domain(const std::string &signal_name, int domain_idx) const;
-            bool is_valid_control(const std::string &control_name) const override;
-            bool is_valid_control_domain(const std::string &control_name, int domain_idx) const;
-            int signal_domain_type(const std::string &signal_name) const override;
-            int control_domain_type(const std::string &control_name) const override;
+            [[nodiscard]] std::set<std::string> signal_names(void) const override;
+            [[nodiscard]] std::set<std::string> control_names(void) const override;
+            [[nodiscard]] bool is_valid_signal(const std::string &signal_name) const override;
+            [[nodiscard]] bool is_valid_signal_domain(const std::string &signal_name, int domain_idx) const;
+            [[nodiscard]] bool is_valid_control(const std::string &control_name) const override;
+            [[nodiscard]] bool is_valid_control_domain(const std::string &control_name, int domain_idx) const;
+            [[nodiscard]] int signal_domain_type(const std::string &signal_name) const override;
+            [[nodiscard]] int control_domain_type(const std::string &control_name) const override;
             int push_signal(const std::string &signal_name, int domain_type, int domain_idx)  override;
             int push_control(const std::string &control_name, int domain_type, int domain_idx) override;
             void read_batch(void) override;
@@ -54,15 +54,15 @@ namespace geopm
             void save_control(const std::string &save_path) override;
             void restore_control(void) override;
             void restore_control(const std::string &save_path) override;
-            std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
-            std::function<std::string(double)> format_function(const std::string &signal_name) const override;
-            std::string signal_description(const std::string &signal_name) const override;
-            std::string control_description(const std::string &control_name) const override;
-            int signal_behavior(const std::string &signal_name) const override;
-            std::string name(void) const override;
+            [[nodiscard]] std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<std::string(double)> format_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::string signal_description(const std::string &signal_name) const override;
+            [[nodiscard]] std::string control_description(const std::string &control_name) const override;
+            [[nodiscard]] int signal_behavior(const std::string &signal_name) const override;
+            [[nodiscard]] std::string name(void) const override;
         private:
-            std::string canonical_name(const std::string &name) const;
-            std::string check_request(const std::string &method_name,
+            [[nodiscard]] std::string canonical_name(const std::string &name) const;
+            [[nodiscard]] std::string check_request(const std::string &method_name,
                                       const std::string &signal_name,
                                       const std::string &control_name,
                                       int domain_type,
@@ -72,11 +72,11 @@ namespace geopm
                                     const SysfsDriver::derived_signal_info_s &info,
                                     int domain_type,
                                     int domain_idx);
-            double read_driver_signal(const std::string &canonical_name, int domain_idx) const;
+            [[nodiscard]] double read_driver_signal(const std::string &canonical_name, int domain_idx) const;
             double read_derived_signal(const SysfsDriver::derived_signal_info_s &info,
                                        int domain_type,
                                        int domain_idx);
-            double signal_value_by_index(int idx) const;
+            [[nodiscard]] double signal_value_by_index(int idx) const;
             bool write_batch_retry(bool isRetry);
             std::shared_ptr<SysfsDriver> m_driver;
             const geopm::PlatformTopo &m_platform_topo;

@@ -81,7 +81,7 @@ namespace geopm
             /// the updates since the construction of the object.
             ///
             /// @return Sum of all values passed to update()
-            virtual double total(void) const = 0;
+            [[nodiscard]] virtual double total(void) const = 0;
             /// @brief Increase of tracked signal over last interval.
             ///
             /// Get the increase in the signal while the condition is
@@ -90,7 +90,7 @@ namespace geopm
             ///
             /// @return Sum of all values passed to update() during
             ///         last interval.
-            virtual double interval_total(void) const = 0;
+            [[nodiscard]] virtual double interval_total(void) const = 0;
         protected:
             SumAccumulator() = default;
     };
@@ -159,7 +159,7 @@ namespace geopm
             ///
             /// @return Time weighted average of the signal being
             ///         tracked while the condition is true.
-            virtual double average(void) const = 0;
+            [[nodiscard]] virtual double average(void) const = 0;
             /// @brief Average of the signal tracked while the
             ///         condition is true.
             ///
@@ -173,7 +173,7 @@ namespace geopm
             /// @return Time weighted average of the signal being
             ///         tracked while the condition is true over the
             ///         last interval.
-            virtual double interval_average(void) const = 0;
+            [[nodiscard]] virtual double interval_average(void) const = 0;
         protected:
             AvgAccumulator() = default;
     };
@@ -186,8 +186,8 @@ namespace geopm
             void update(double delta_signal) override;
             void enter(void) override;
             void exit(void) override;
-            double total(void) const override;
-            double interval_total(void) const override;
+            [[nodiscard]] double total(void) const override;
+            [[nodiscard]] double interval_total(void) const override;
         private:
             double m_total;
             double m_current;
@@ -202,8 +202,8 @@ namespace geopm
             void update(double delta_time, double signal) override;
             void enter(void) override;
             void exit(void) override;
-            double average(void) const override;
-            double interval_average(void) const override;
+            [[nodiscard]] double average(void) const override;
+            [[nodiscard]] double interval_average(void) const override;
         private:
             double m_total;
             double m_weight;

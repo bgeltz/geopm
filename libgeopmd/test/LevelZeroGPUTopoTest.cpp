@@ -56,7 +56,7 @@ TEST_F(LevelZeroGPUTopoTest, no_gpu_config)
     EXPECT_EQ(num_gpu, topo.num_gpu());
     EXPECT_EQ(num_gpu, topo.num_gpu(GEOPM_DOMAIN_GPU_CHIP));
 
-    GEOPM_EXPECT_THROW_MESSAGE(topo.cpu_affinity_ideal(num_gpu), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(topo.cpu_affinity_ideal(num_gpu)), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
 }
 
 TEST_F(LevelZeroGPUTopoTest, four_forty_config)

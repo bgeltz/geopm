@@ -53,7 +53,7 @@ namespace geopm
             /// @param [in] name The name of the signal or control
             ///
             /// @return geopm_domain_e domain type
-            virtual int domain_type(const std::string &name) const = 0;
+            [[nodiscard]] virtual int domain_type(const std::string &name) const = 0;
             /// @brief Get the path to the sysfs entry for signal.
             ///
             /// @param [in] name The name of the signal or control
@@ -76,7 +76,7 @@ namespace geopm
             ///        sysfs file.
             ///
             /// @return The parsed signal value in SI units.
-            virtual std::function<double(const std::string&)> signal_parse(const std::string &signal_name) const = 0;
+            [[nodiscard]] virtual std::function<double(const std::string&)> signal_parse(const std::string &signal_name) const = 0;
             /// @brief Get a function to convert a control into a sysfs string
             ///
             /// Converts from the SI unit control into the text
@@ -85,15 +85,15 @@ namespace geopm
             /// @param [in] signal_name The name of the signal.
             ///
             /// @return Function returning string content to be written to sysfs file.
-            virtual std::function<std::string(double)> control_gen(const std::string &control_name) const = 0;
+            [[nodiscard]] virtual std::function<std::string(double)> control_gen(const std::string &control_name) const = 0;
             /// Name of the Linux kernel device driver
             ///
             /// @return Name of device driver
-            virtual std::string driver(void) const = 0;
+            [[nodiscard]] virtual std::string driver(void) const = 0;
             /// Query the meta data about a signal or control
-            virtual std::map<std::string, SysfsDriver::properties_s> properties(void) const = 0;
+            [[nodiscard]] virtual std::map<std::string, SysfsDriver::properties_s> properties(void) const = 0;
             /// Query mapping of derived signal aliases to their metadata and sources
-            virtual std::map<std::string, derived_signal_info_s> derived_signals(void) const;
+            [[nodiscard]] virtual std::map<std::string, derived_signal_info_s> derived_signals(void) const;
             static std::map<std::string, SysfsDriver::properties_s> parse_properties_json(const std::string &iogroup_name, const std::string &properties_json);
     };
 }

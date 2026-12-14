@@ -799,38 +799,38 @@ TEST_F(ConstConfigIOGroupTest, valid_json_negative)
         "controls supported by the ConstConfigIOGroup"
     );
     GEOPM_EXPECT_THROW_MESSAGE(
-        iogroup.agg_function("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO"),
+        static_cast<void>(iogroup.agg_function("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO")),
         GEOPM_ERROR_INVALID,
         "ConstConfigIOGroup::agg_function(): unknown how "
         "to aggregate \"" "CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO" "\""
     );
     GEOPM_EXPECT_THROW_MESSAGE(
-        iogroup.format_function("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO"),
+        static_cast<void>(iogroup.format_function("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO")),
         GEOPM_ERROR_INVALID,
         "ConstConfigIOGroup::format_function(): unknown "
         "how to format \"" "CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO" "\""
     );
     GEOPM_EXPECT_THROW_MESSAGE(
-        iogroup.signal_description("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO"),
+        static_cast<void>(iogroup.signal_description("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO")),
         GEOPM_ERROR_INVALID,
         "ConstConfigIOGroup::signal_description(): "
         "signal_name " "CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO"
         " not valid for ConstConfigIOGroup"
     );
     GEOPM_EXPECT_THROW_MESSAGE(
-        iogroup.control_description("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO"),
+        static_cast<void>(iogroup.control_description("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO")),
         GEOPM_ERROR_INVALID,
         "ConstConfigIOGroup::control_description: there are "
         "no controls supported by the ConstConfigIOGroup"
     );
     GEOPM_EXPECT_THROW_MESSAGE(
-        iogroup.control_description("CONST_CONFIG::GPU_CORE_FREQUENCY"),
+        static_cast<void>(iogroup.control_description("CONST_CONFIG::GPU_CORE_FREQUENCY")),
         GEOPM_ERROR_INVALID,
         "ConstConfigIOGroup::control_description: there are "
         "no controls supported by the ConstConfigIOGroup"
     );
     GEOPM_EXPECT_THROW_MESSAGE(
-        iogroup.signal_behavior("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO"),
+        static_cast<void>(iogroup.signal_behavior("CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO")),
         GEOPM_ERROR_INVALID,
         "ConstConfigIOGroup::signal_behavior(): "
         "signal_name " "CONST_CONFIG::UNCORE_RATIO_LIMIT:MIN_RATIO"

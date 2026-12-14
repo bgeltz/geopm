@@ -36,21 +36,21 @@ namespace geopm
             void sample() override;
             /// @brief Generates the names for trace columns from the appropriate field in the neural net.
             //         In this case, region classification names annotated with domain type and index. 
-            std::vector<std::string> trace_names() const override;
+            [[nodiscard]] std::vector<std::string> trace_names() const override;
             /// @brief Populates trace values from last_output for each index within each domain type.
             ///        In this case, region classification logits. 
             /// @return Returns a vector of doubles containing trace values
-            std::vector<double> trace_values() const override;
+            [[nodiscard]] std::vector<double> trace_values() const override;
             /// @brief Populates a map of trace names to the latest output from the neural net.
             ///        In this case, region classification names to their respective logits.
             ///
             /// @return A map of string, double containing region class and logits.
-            std::map<std::string, double> last_output() const override;
+            [[nodiscard]] std::map<std::string, double> last_output() const override;
 
         private:
-            std::shared_ptr<DenseLayer> json_to_DenseLayer(const json11::Json &obj) const;
-            TensorOneD json_to_TensorOneD(const json11::Json &obj) const;
-            TensorTwoD json_to_TensorTwoD(const json11::Json &obj) const;
+            [[nodiscard]] std::shared_ptr<DenseLayer> json_to_DenseLayer(const json11::Json &obj) const;
+            [[nodiscard]] TensorOneD json_to_TensorOneD(const json11::Json &obj) const;
+            [[nodiscard]] TensorTwoD json_to_TensorTwoD(const json11::Json &obj) const;
 
             PlatformIO &m_platform_io;
             std::shared_ptr<NNFactory> m_nn_factory;

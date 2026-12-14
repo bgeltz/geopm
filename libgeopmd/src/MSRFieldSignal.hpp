@@ -35,9 +35,9 @@ namespace geopm
             virtual ~MSRFieldSignal() = default;
             void setup_batch(void) override;
             double sample(void) override;
-            double read(void) const override;
+            [[nodiscard]] double read(void) const override;
         private:
-            double convert_raw_value(double val) const;
+            [[nodiscard]] double convert_raw_value(double val) const;
             /// Underlying raw MSR that contains the field.  This
             /// should be a RawMSRSignal in most cases but a base
             /// class pointer is used for testing and only the public

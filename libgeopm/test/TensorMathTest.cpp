@@ -129,9 +129,9 @@ TEST_F(TensorMathTest, test_mat_prod)
 
 TEST_F(TensorMathTest, test_bad_dimensions)
 {
-    GEOPM_EXPECT_THROW_MESSAGE(m_math.add(m_one, three), GEOPM_ERROR_INVALID, "mismatched dimensions");
-    GEOPM_EXPECT_THROW_MESSAGE(m_math.subtract(m_one, three), GEOPM_ERROR_INVALID, "mismatched dimensions");
-    GEOPM_EXPECT_THROW_MESSAGE(m_math.inner_product(m_one, three), GEOPM_ERROR_INVALID, "mismatched dimensions");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_math.add(m_one, three)), GEOPM_ERROR_INVALID, "mismatched dimensions");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_math.subtract(m_one, three)), GEOPM_ERROR_INVALID, "mismatched dimensions");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_math.inner_product(m_one, three)), GEOPM_ERROR_INVALID, "mismatched dimensions");
     m_row.set_dim(1, 2);
-    GEOPM_EXPECT_THROW_MESSAGE(m_math.multiply(m_mat, m_row[0]), GEOPM_ERROR_INVALID, "incompatible dimensions");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_math.multiply(m_mat, m_row[0])), GEOPM_ERROR_INVALID, "incompatible dimensions");
 }

@@ -27,12 +27,12 @@ namespace geopm
             ///        region across all processes
             ///
             /// @param [in] region_hash Hash of the region.
-            virtual double get_runtime_average(uint64_t region_hash) const = 0;
+            [[nodiscard]] virtual double get_runtime_average(uint64_t region_hash) const = 0;
             /// @brief Returns the average number of entries into a
             ///        region across all processes.
             ///
             /// @param [in] region_hash Hash of the region.
-            virtual double get_count_average(uint64_t region_hash) const = 0;
+            [[nodiscard]] virtual double get_count_average(uint64_t region_hash) const = 0;
             static std::unique_ptr<ProcessRegionAggregator> make_unique(void);
     };
 
@@ -45,8 +45,8 @@ namespace geopm
             ProcessRegionAggregatorImp(ApplicationSampler &sampler);
             virtual ~ProcessRegionAggregatorImp() = default;
             void update(void) override;
-            double get_runtime_average(uint64_t region_hash) const override;
-            double get_count_average(uint64_t region_hash) const override;
+            [[nodiscard]] double get_runtime_average(uint64_t region_hash) const override;
+            [[nodiscard]] double get_count_average(uint64_t region_hash) const override;
         private:
             ApplicationSampler &m_app_sampler;
             int m_num_process;

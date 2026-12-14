@@ -110,7 +110,7 @@ TEST_F(ServiceIOGroupTest, signal_control_info)
         EXPECT_TRUE(signal_names.find("SERVICE::" + sig) != signal_names.end());
         EXPECT_EQ(m_signal_info[sig].description, m_serviceio_group->signal_description(sig));
     }
-    GEOPM_EXPECT_THROW_MESSAGE(m_serviceio_group->signal_description("BAD SIGNAL"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_serviceio_group->signal_description("BAD SIGNAL")),
                                GEOPM_ERROR_INVALID,
                                "BAD SIGNAL not valid for ServiceIOGroup");
 
@@ -120,7 +120,7 @@ TEST_F(ServiceIOGroupTest, signal_control_info)
         EXPECT_TRUE(control_names.find("SERVICE::" + con) != control_names.end());
         EXPECT_EQ(m_control_info[con].description, m_serviceio_group->control_description(con));
     }
-    GEOPM_EXPECT_THROW_MESSAGE(m_serviceio_group->control_description("BAD CONTROL"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_serviceio_group->control_description("BAD CONTROL")),
                                GEOPM_ERROR_INVALID,
                                "BAD CONTROL not valid for ServiceIOGroup");
 }
@@ -149,7 +149,7 @@ TEST_F(ServiceIOGroupTest, read_signal_behavior)
         EXPECT_EQ(7, m_serviceio_group->read_signal("SERVICE::" + m_expected_signals.at(ii), ii, ii));
         EXPECT_EQ((int)ii, m_serviceio_group->signal_behavior(m_expected_signals.at(ii)));
     }
-    GEOPM_EXPECT_THROW_MESSAGE(m_serviceio_group->signal_behavior("BAD SIGNAL"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_serviceio_group->signal_behavior("BAD SIGNAL")),
                                GEOPM_ERROR_INVALID,
                                "BAD SIGNAL not valid for ServiceIOGroup");
 }
@@ -218,7 +218,7 @@ TEST_F(ServiceIOGroupTest, valid_signal_aggregation)
     EXPECT_TRUE(is_agg_sum(func));
     func = m_serviceio_group->agg_function("signal2");
     EXPECT_TRUE(is_agg_average(func));
-    GEOPM_EXPECT_THROW_MESSAGE(m_serviceio_group->agg_function("BAD SIGNAL"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_serviceio_group->agg_function("BAD SIGNAL")),
                                GEOPM_ERROR_INVALID,
                                "BAD SIGNAL not valid for ServiceIOGroup");
 }
@@ -230,7 +230,7 @@ TEST_F(ServiceIOGroupTest, valid_format_function)
     EXPECT_TRUE(is_format_double(func));
     func = m_serviceio_group->format_function("signal2");
     EXPECT_TRUE(is_format_integer(func));
-    GEOPM_EXPECT_THROW_MESSAGE(m_serviceio_group->format_function("BAD SIGNAL"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_serviceio_group->format_function("BAD SIGNAL")),
                                GEOPM_ERROR_INVALID,
                                "BAD SIGNAL not valid for ServiceIOGroup");
 }

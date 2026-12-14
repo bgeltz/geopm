@@ -150,7 +150,7 @@ TEST_F(CommNullImpTest, coordinate)
     std::vector<int> coordinate;
 
     // Only works for 1 rank
-    EXPECT_THROW(m_comm->coordinate(10), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(m_comm->coordinate(10)), geopm::Exception);
     EXPECT_THROW(m_comm->coordinate(10, coordinate), geopm::Exception);
 
     EXPECT_EQ(std::vector<int>{}, m_comm->coordinate(0));

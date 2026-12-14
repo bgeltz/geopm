@@ -96,12 +96,12 @@ namespace geopm
             ///
             /// @return A JSON representation of a vector of
             ///         m_setting_s structures
-            virtual std::string json(void) const = 0;
+            [[nodiscard]] virtual std::string json(void) const = 0;
             /// @brief Get saved control settings structures
             ///
             /// @return Vector of setting structures that represent
             ///         the saved control state.
-            virtual std::vector<m_setting_s> settings(void) const = 0;
+            [[nodiscard]] virtual std::vector<m_setting_s> settings(void) const = 0;
             /// @brief Write the JSON formatted settings to a file
             ///
             /// Writes the string to the specified output file.  The
@@ -120,7 +120,7 @@ namespace geopm
             ///
             /// @param io_group [in] An IOGroup that implements controls
             virtual void restore(IOGroup &io_group) const = 0;
-            virtual std::set<std::string> unsaved_controls(const std::set<std::string> &all_controls) const = 0;
+            [[nodiscard]] virtual std::set<std::string> unsaved_controls(const std::set<std::string> &all_controls) const = 0;
     };
 
     class GEOPM_PUBLIC SaveControlImp : public SaveControl
@@ -130,11 +130,11 @@ namespace geopm
             SaveControlImp(const std::string &json_string);
             SaveControlImp(IOGroup &io_group, const PlatformTopo &topo);
             virtual ~SaveControlImp() = default;
-            std::string json(void) const override;
-            std::vector<m_setting_s> settings(void) const override;
+            [[nodiscard]] std::string json(void) const override;
+            [[nodiscard]] std::vector<m_setting_s> settings(void) const override;
             void write_json(const std::string &save_path) const override;
             void restore(IOGroup &io_group) const override;
-            std::set<std::string> unsaved_controls(const std::set<std::string> &all_controls) const override;
+            [[nodiscard]] std::set<std::string> unsaved_controls(const std::set<std::string> &all_controls) const override;
 
             static std::string json(const std::vector<m_setting_s> &settings);
             static std::vector<m_setting_s> settings(const std::string &json_string);

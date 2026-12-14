@@ -38,8 +38,8 @@ namespace geopm
             int add_read(int cpu_idx, uint64_t offset, int batch_ctx) override;
             void read_batch() override;
             void read_batch(int batch_ctx) override;
-            uint64_t sample(int batch_idx) const override;
-            uint64_t sample(int batch_idx, int batch_ctx) const override;
+            [[nodiscard]] uint64_t sample(int batch_idx) const override;
+            [[nodiscard]] uint64_t sample(int batch_idx, int batch_ctx) const override;
             void write_batch() override;
             void write_batch(int batch_ctx) override;
             int add_write(int cpu_idx, uint64_t offset) override;

@@ -71,15 +71,15 @@ namespace geopm
             ///        resulting TensorOneD state to the neural net.
             virtual void sample() = 0;
             /// @brief generates the names for trace columns from the appropriate field in the neural net
-            virtual std::vector<std::string> trace_names() const = 0;
+            [[nodiscard]] virtual std::vector<std::string> trace_names() const = 0;
             /// @brief Populates trace values from last_output for each index within each domain type
             ///
             /// @return Returns a vector of doubles containing trace values
-            virtual std::vector<double> trace_values() const = 0;
+            [[nodiscard]] virtual std::vector<double> trace_values() const = 0;
             /// @brief Populates a map of trace names to the latest output from the neural net.
             ///
             /// @return A map of string, double containing trace names and latest nn output
-            virtual std::map<std::string, double> last_output() const = 0;
+            [[nodiscard]] virtual std::map<std::string, double> last_output() const = 0;
     };
 }
 

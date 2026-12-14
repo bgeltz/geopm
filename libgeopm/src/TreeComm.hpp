@@ -24,21 +24,21 @@ namespace geopm
             ///        the Controller on this node.  This determines
             ///        which levels can be used for send_down() and
             ///        receive_up().
-            virtual int num_level_controlled(void) const = 0;
+            [[nodiscard]] virtual int num_level_controlled(void) const = 0;
             /// @brief Returns the number of tree levels participated
             ///        in by the Controller on this node.  This
             ///        determines which levels can be used for sending
             ///        or receiving, including with the parent.
-            virtual int max_level(void) const = 0;
+            [[nodiscard]] virtual int max_level(void) const = 0;
             /// @brief Returns the level of the root of the tree,
             ///        which is equal to the number of levels in the
             ///        tree.
-            virtual int root_level(void) const = 0;
+            [[nodiscard]] virtual int root_level(void) const = 0;
             /// @brief Returns the rank of the given level.
-            virtual int level_rank(int level) const = 0;
+            [[nodiscard]] virtual int level_rank(int level) const = 0;
             /// @brief Returns the number of children for each parent
             ///        in the given level.
-            virtual int level_size(int level) const = 0;
+            [[nodiscard]] virtual int level_size(int level) const = 0;
             /// @brief Send samples up to the parent within a level.
             virtual void send_up(int level, const std::vector<double> &sample) = 0;
             /// @brief Send policies down to children within a level.
@@ -50,7 +50,7 @@ namespace geopm
             virtual bool receive_down(int level, std::vector<double> &policy) = 0;
             /// @brief Returns the total number of bytes sent from the
             ///        entire tree.
-            virtual size_t overhead_send(void) const = 0;
+            [[nodiscard]] virtual size_t overhead_send(void) const = 0;
             /// @brief Returns the number of children at each level.
             static std::vector<int> fan_out(const std::shared_ptr<Comm> &comm);
     };
@@ -70,16 +70,16 @@ namespace geopm
                         int num_send_up,
                         std::vector<std::shared_ptr<TreeCommLevel> > mock_level);
             virtual ~TreeCommImp();
-            int num_level_controlled(void) const override;
-            int max_level(void) const override;
-            int root_level(void) const override;
-            int level_rank(int level) const override;
-            int level_size(int level) const override;
+            [[nodiscard]] int num_level_controlled(void) const override;
+            [[nodiscard]] int max_level(void) const override;
+            [[nodiscard]] int root_level(void) const override;
+            [[nodiscard]] int level_rank(int level) const override;
+            [[nodiscard]] int level_size(int level) const override;
             void send_down(int level, const std::vector<std::vector<double> > &policy) override;
             void send_up(int level, const std::vector<double> &sample) override;
             bool receive_down(int level, std::vector<double> &policy) override;
             bool receive_up(int level, std::vector<std::vector<double> > &sample) override;
-            size_t overhead_send(void) const override;
+            [[nodiscard]] size_t overhead_send(void) const override;
         private:
             int num_level_controlled(const std::vector<int> &coords);
             std::vector<std::shared_ptr<TreeCommLevel> > init_level(

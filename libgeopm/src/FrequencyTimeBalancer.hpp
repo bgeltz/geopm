@@ -43,7 +43,7 @@ namespace geopm
                 double low_priority_frequency) = 0;
 
             /// @brief return the target time last used to balance the frequencies.
-            virtual double get_target_time() const = 0;
+            [[nodiscard]] virtual double get_target_time() const = 0;
 
             /// @brief Allocate a FrequencyTimeBalancer instance.
             /// @param minimum_frequency  The lowest frequency control to allow

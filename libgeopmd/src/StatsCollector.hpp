@@ -56,7 +56,7 @@ namespace geopm
             ///
             /// @return YAML report string that includes hostname, start date,
             ///         end date, and signal statistics
-            virtual std::string report_yaml(void) const = 0;
+            [[nodiscard]] virtual std::string report_yaml(void) const = 0;
             /// @brief May be called after report_yaml() to reset statistics
             ///
             /// Used to generate independent reports by clearing all gathered
@@ -70,14 +70,14 @@ namespace geopm
             ///
             /// @return report_s structure containing vectors of metric_names
             ///         and metric_stats based on constructor requests.
-            virtual report_s report_struct(void) const = 0;
+            [[nodiscard]] virtual report_s report_struct(void) const = 0;
             /// @brief Number of updates since last reset
             ///
             /// Returns the number of times the update() method has been called
             /// since object construction or last call to reset().
             ///
             /// @return Number of updates
-            virtual size_t update_count(void) const = 0;
+            [[nodiscard]] virtual size_t update_count(void) const = 0;
     };
 
 

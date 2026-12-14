@@ -29,7 +29,7 @@ namespace geopm
 
             virtual ~PolicyStoreImp();
 
-            std::vector<double> get_best(const std::string &agent_name,
+            [[nodiscard]] std::vector<double> get_best(const std::string &agent_name,
                                          const std::string &profile_name) const override;
 
             void set_best(const std::string &agent_name,

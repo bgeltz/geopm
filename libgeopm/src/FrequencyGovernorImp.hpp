@@ -21,18 +21,18 @@ namespace geopm
             FrequencyGovernorImp(PlatformIO &platform_io, const PlatformTopo &platform_topo);
             virtual ~FrequencyGovernorImp();
             void init_platform_io(void) override;
-            int frequency_domain_type(void) const override;
+            [[nodiscard]] int frequency_domain_type(void) const override;
             void set_domain_type(int domain_type) override;
             void adjust_platform(const std::vector<double> &frequency_request) override;
-            bool do_write_batch(void) const override;
+            [[nodiscard]] bool do_write_batch(void) const override;
             bool set_frequency_bounds(double freq_min, double freq_max) override;
-            double get_frequency_min() const override;
-            double get_frequency_max() const override;
-            double get_frequency_step() const override;
-            int get_clamp_count() const override;
+            [[nodiscard]] double get_frequency_min() const override;
+            [[nodiscard]] double get_frequency_max() const override;
+            [[nodiscard]] double get_frequency_step() const override;
+            [[nodiscard]] int get_clamp_count() const override;
             void validate_policy(double &freq_min, double &freq_max) const override;
         private:
-            double get_limit(const std::string &sig_name) const;
+            [[nodiscard]] double get_limit(const std::string &sig_name) const;
             PlatformIO &m_platform_io;
             const PlatformTopo &m_platform_topo;
             const double M_FREQ_STEP;

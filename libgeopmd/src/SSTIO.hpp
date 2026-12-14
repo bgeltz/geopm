@@ -71,7 +71,7 @@ namespace geopm
             /// @brief Sample a value from the most recent batch read
             /// @param [in] batch_idx An index returned from an add_*_read function
             ///             prior to calling read_batch().
-            virtual uint64_t sample(int batch_idx) const = 0;
+            [[nodiscard]] virtual uint64_t sample(int batch_idx) const = 0;
 
             /// @brief Issue a batch write
             virtual void write_batch(void) = 0;

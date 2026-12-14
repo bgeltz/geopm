@@ -30,7 +30,7 @@ namespace geopm
             virtual ~RawMSRSignal() = default;
             void setup_batch(void) override;
             double sample(void) override;
-            double read(void) const override;
+            [[nodiscard]] double read(void) const override;
         private:
             /// MSRIO object shared by all MSR signals in the same
             /// batch.  This object should outlive all other data in

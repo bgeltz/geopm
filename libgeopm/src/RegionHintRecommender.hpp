@@ -53,7 +53,7 @@ namespace geopm
             /// @param [in] phi User-input perf-energy bias
             ///
             /// @return Returns frequency, double in Hertz
-            virtual double recommend_frequency(const std::map<std::string, double> &nn_output,
+            [[nodiscard]] virtual double recommend_frequency(const std::map<std::string, double> &nn_output,
                                                double phi) const = 0;
     };
 }

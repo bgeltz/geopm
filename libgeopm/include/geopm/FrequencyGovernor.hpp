@@ -29,7 +29,7 @@ namespace geopm
             ///        use this information to determine the size of
             ///        the vector to pass to adjust_platform().
             /// @return The domain with which frequency will be governed.
-            virtual int frequency_domain_type(void) const = 0;
+            [[nodiscard]] virtual int frequency_domain_type(void) const = 0;
             /// @brief Set the domain type of frequency control that will
             ///        be used in adjust_platform(). Must be called before
             ///        init_platform_io().
@@ -46,7 +46,7 @@ namespace geopm
             /// @brief Returns true if last call to adjust_platform requires writing
             //         of controls.
             /// @return True if platform adjustments have been made, false otherwise.
-            virtual bool do_write_batch(void) const = 0;
+            [[nodiscard]] virtual bool do_write_batch(void) const = 0;
             /// @brief Sets min and max package bounds.  The defaults before calling
             ///        this method are the min and max frequency for the platform.
             /// @param [in] freq_min Minimum frequency value for the control domain.
@@ -55,16 +55,16 @@ namespace geopm
             virtual bool set_frequency_bounds(double freq_min, double freq_max) = 0;
             /// @brief Returns the current min frequency used by the governor.
             /// @return Minimum frequency.
-            virtual double get_frequency_min() const = 0;
+            [[nodiscard]] virtual double get_frequency_min() const = 0;
             /// @brief Returns the current max frequency used by the governor.
             /// @return Maximum frequency.
-            virtual double get_frequency_max() const = 0;
+            [[nodiscard]] virtual double get_frequency_max() const = 0;
             /// @brief Returns the frequency step for the platform.
             /// @return Step frequency.
-            virtual double get_frequency_step() const = 0;
+            [[nodiscard]] virtual double get_frequency_step() const = 0;
             /// @brief Returns the number of clamping occurrence count for the platform.
             /// @return Clamp occurrence counter
-            virtual int get_clamp_count() const = 0;
+            [[nodiscard]] virtual int get_clamp_count() const = 0;
             /// @brief Checks that the minimum and maximum frequency
             ///        are within range for the platform.  If not,
             ///        they will be clamped at the min and max for the

@@ -26,12 +26,12 @@ namespace geopm
             ProfileIOGroup();
             ProfileIOGroup(const PlatformTopo &topo, ApplicationSampler &application_sampler);
             virtual ~ProfileIOGroup();
-            std::set<std::string> signal_names(void) const override;
-            std::set<std::string> control_names(void) const override;
-            bool is_valid_signal(const std::string &signal_name) const override;
-            bool is_valid_control(const std::string &control_name) const override;
-            int signal_domain_type(const std::string &signal_name) const override;
-            int control_domain_type(const std::string &control_name) const override;
+            [[nodiscard]] std::set<std::string> signal_names(void) const override;
+            [[nodiscard]] std::set<std::string> control_names(void) const override;
+            [[nodiscard]] bool is_valid_signal(const std::string &signal_name) const override;
+            [[nodiscard]] bool is_valid_control(const std::string &control_name) const override;
+            [[nodiscard]] int signal_domain_type(const std::string &signal_name) const override;
+            [[nodiscard]] int control_domain_type(const std::string &control_name) const override;
             int push_signal(const std::string &signal_name, int domain_type, int domain_idx) override;
             int push_control(const std::string &control_name, int domain_type, int domain_idx) override;
             void read_batch(void) override;
@@ -42,14 +42,14 @@ namespace geopm
             void write_control(const std::string &control_name, int domain_type, int domain_idx, double setting) override;
             void save_control(void) override;
             void restore_control(void) override;
-            std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
-            std::function<std::string(double)> format_function(const std::string &signal_name) const override;
-            std::string signal_description(const std::string &signal_name) const override;
-            std::string control_description(const std::string &control_name) const override;
-            int signal_behavior(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<std::string(double)> format_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::string signal_description(const std::string &signal_name) const override;
+            [[nodiscard]] std::string control_description(const std::string &control_name) const override;
+            [[nodiscard]] int signal_behavior(const std::string &signal_name) const override;
             void save_control(const std::string &save_path) override;
             void restore_control(const std::string &save_path) override;
-            std::string name(void) const override;
+            [[nodiscard]] std::string name(void) const override;
             /// @return GEOPM_PROFILE_IO_GROUP_PLUGIN_NAME, which expands to "PROFILE".
             static std::string plugin_name(void);
             static std::unique_ptr<IOGroup> make_plugin(void);
@@ -83,7 +83,7 @@ namespace geopm
             /// @brief Check that the signal name and domain are valid
             ///        and returns the corresponding m_signal_type for
             ///        the signal.
-            int check_signal(const std::string &signal_name, int domain_type, int domain_idx) const;
+            [[nodiscard]] int check_signal(const std::string &signal_name, int domain_type, int domain_idx) const;
             /// @brief Converts a region hash to double for use as a
             ///        signal.  GEOPM_REGION_HASH_INVALID is converted
             ///        to NAN.

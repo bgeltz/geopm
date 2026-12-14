@@ -117,7 +117,7 @@ TEST_F(DrmSysfsDriverTest, hwmon_attribute_paths)
 
 TEST_F(DrmSysfsDriverTest, signal_parse)
 {
-    EXPECT_THROW(m_driver->signal_parse("TEST_DRIVER_PREFIX::A_MADE_UP_ATTRIBUTE_NAME"), geopm::Exception)
+    EXPECT_THROW(static_cast<void>(m_driver->signal_parse("TEST_DRIVER_PREFIX::A_MADE_UP_ATTRIBUTE_NAME")), geopm::Exception)
         << "Should fail to parse a signal that does not exist";
     EXPECT_DOUBLE_EQ(1.234e9, m_driver->signal_parse("TEST_DRIVER_PREFIX::RPS_CUR_FREQ")("1234" /* in MHz */));
     EXPECT_DOUBLE_EQ(2.345e9, m_driver->signal_parse("TEST_DRIVER_PREFIX::RPS_ACT_FREQ")("2345" /* in MHz */));
@@ -125,7 +125,7 @@ TEST_F(DrmSysfsDriverTest, signal_parse)
 
 TEST_F(DrmSysfsDriverTest, control_gen)
 {
-    EXPECT_THROW(m_driver->control_gen("TEST_DRIVER_PREFIX::A_MADE_UP_ATTRIBUTE_NAME"), geopm::Exception)
+    EXPECT_THROW(static_cast<void>(m_driver->control_gen("TEST_DRIVER_PREFIX::A_MADE_UP_ATTRIBUTE_NAME")), geopm::Exception)
         << "Should fail to generate a control that does not exist";
     EXPECT_EQ("1100", m_driver->control_gen("TEST_DRIVER_PREFIX::RPS_MIN_FREQ")(1.1e9));
     EXPECT_EQ("1200", m_driver->control_gen("TEST_DRIVER_PREFIX::RPS_MAX_FREQ")(1.2e9));

@@ -65,9 +65,9 @@ TEST_F(NVMLGPUTopoTest, no_gpu_config)
     NVMLGPUTopo topo(*m_device_pool, num_cpu);
     EXPECT_EQ(num_gpu, topo.num_gpu());
 
-    GEOPM_EXPECT_THROW_MESSAGE(topo.cpu_affinity_ideal(num_gpu), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
-    GEOPM_EXPECT_THROW_MESSAGE(topo.cpu_affinity_ideal(GEOPM_DOMAIN_GPU, num_gpu), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
-    GEOPM_EXPECT_THROW_MESSAGE(topo.cpu_affinity_ideal(GEOPM_DOMAIN_GPU_CHIP, num_gpu), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(topo.cpu_affinity_ideal(num_gpu)), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(topo.cpu_affinity_ideal(GEOPM_DOMAIN_GPU, num_gpu)), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(topo.cpu_affinity_ideal(GEOPM_DOMAIN_GPU_CHIP, num_gpu)), GEOPM_ERROR_INVALID, "gpu_idx 0 is out of range");
 }
 
 //Test case: The HPE SX40 default system configuration

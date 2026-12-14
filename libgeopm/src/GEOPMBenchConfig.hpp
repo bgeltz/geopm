@@ -14,7 +14,7 @@ namespace geopm
             GEOPMBenchConfig() = default;
             virtual ~GEOPMBenchConfig() = default;
 
-            virtual bool is_mpi_enabled() const = 0;
+            [[nodiscard]] virtual bool is_mpi_enabled() const = 0;
     };
 
     class GEOPMBenchConfigImp : public GEOPMBenchConfig
@@ -24,7 +24,7 @@ namespace geopm
             GEOPMBenchConfigImp(bool is_mpi_enabled);
             virtual ~GEOPMBenchConfigImp() = default;
 
-            bool is_mpi_enabled() const override;
+            [[nodiscard]] bool is_mpi_enabled() const override;
 
         private:
             bool m_is_mpi_enabled;

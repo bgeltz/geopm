@@ -96,14 +96,14 @@ TEST_F(ApplicationStatusTest, hints)
                                GEOPM_ERROR_INVALID, "invalid CPU index");
     GEOPM_EXPECT_THROW_MESSAGE(m_status->set_hint(0, 1ULL << 32),
                                GEOPM_ERROR_INVALID, "hint out of range");
-    GEOPM_EXPECT_THROW_MESSAGE(m_status->get_hint(-1),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_status->get_hint(-1)),
                                GEOPM_ERROR_INVALID, "invalid CPU index");
-    GEOPM_EXPECT_THROW_MESSAGE(m_status->get_hint(99),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_status->get_hint(99)),
                                GEOPM_ERROR_INVALID, "invalid CPU index");
     std::vector<uint64_t> bad_data(8, ~0ULL);
     memcpy(m_mock_shared_memory->pointer(), bad_data.data(), 64);
     m_status->update_cache();
-    GEOPM_EXPECT_THROW_MESSAGE(m_status->get_hint(0),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_status->get_hint(0)),
                                GEOPM_ERROR_INVALID, "hint out of range");
 }
 
@@ -134,9 +134,9 @@ TEST_F(ApplicationStatusTest, hash)
                                GEOPM_ERROR_INVALID, "invalid CPU index");
     GEOPM_EXPECT_THROW_MESSAGE(m_status->set_hash(0, (0xFFULL << 32), GEOPM_REGION_HINT_UNSET),
                                GEOPM_ERROR_INVALID, "invalid region hash");
-    GEOPM_EXPECT_THROW_MESSAGE(m_status->get_hash(-1),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_status->get_hash(-1)),
                                GEOPM_ERROR_INVALID, "invalid CPU index");
-    GEOPM_EXPECT_THROW_MESSAGE(m_status->get_hash(99),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_status->get_hash(99)),
                                GEOPM_ERROR_INVALID, "invalid CPU index");
 }
 
@@ -193,9 +193,9 @@ TEST_F(ApplicationStatusTest, work_progress)
     EXPECT_TRUE(std::isnan(m_status->get_progress_cpu(2)));
     EXPECT_TRUE(std::isnan(m_status->get_progress_cpu(3)));
 
-    GEOPM_EXPECT_THROW_MESSAGE(m_status->get_progress_cpu(-1),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_status->get_progress_cpu(-1)),
                                GEOPM_ERROR_INVALID, "invalid CPU index");
-    GEOPM_EXPECT_THROW_MESSAGE(m_status->get_progress_cpu(99),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_status->get_progress_cpu(99)),
                                GEOPM_ERROR_INVALID, "invalid CPU index");
     GEOPM_EXPECT_THROW_MESSAGE(m_status->reset_work_units(-1),
                                GEOPM_ERROR_INVALID, "invalid CPU index");

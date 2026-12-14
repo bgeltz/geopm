@@ -53,7 +53,7 @@ namespace geopm
             // unless we end up splitting this class
             void read_batch(void) override;
 
-            uint64_t sample(int batch_idx) const override;
+            [[nodiscard]] uint64_t sample(int batch_idx) const override;
             void write_batch(void) override;
             uint32_t read_mbox_once(uint32_t cpu_index, uint16_t command,
                                     uint16_t subcommand, uint32_t subcommand_arg) override;

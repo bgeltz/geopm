@@ -57,7 +57,7 @@ namespace geopm
             /// @brief Get the length of the 1D tensor
             ///
             /// @return Returns the length of the 1D tensor
-            size_t get_dim() const;
+            [[nodiscard]] size_t get_dim() const;
 
             TensorOneD operator+(const TensorOneD &other) const;
             TensorOneD operator-(const TensorOneD &other) const;
@@ -88,12 +88,12 @@ namespace geopm
             /// @return Returns the value of the 1D tensor at idx
             double operator[](size_t idx) const;
 
-            TensorOneD sigmoid() const;
+            [[nodiscard]] TensorOneD sigmoid() const;
 
             /// @brief Return the tensor as a vector of doubles.
             ///
             /// @return Returns the contents of the tensor.
-            const std::vector<double> &get_data() const;
+            [[nodiscard]] const std::vector<double> &get_data() const;
 
             virtual ~TensorOneD() = default;
         private:

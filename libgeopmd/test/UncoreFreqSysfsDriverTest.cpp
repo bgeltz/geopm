@@ -132,7 +132,7 @@ TEST_F(UncoreFreqSysfsDriverTest, domain_type_is_package)
     EXPECT_EQ(GEOPM_DOMAIN_PACKAGE, m_driver->domain_type("UNCORE::CURRENT_FREQ_KHZ"))
         << "Domain type for CURRENT_FREQ_KHZ should be PACKAGE";
     EXPECT_THROW(
-        m_driver->domain_type("INVALID_SIGNAL"),
+        static_cast<void>(m_driver->domain_type("INVALID_SIGNAL")),
         geopm::Exception
     ) << "Should throw an exception for an invalid signal name";
 }
@@ -184,7 +184,7 @@ TEST_F(UncoreFreqSysfsDriverTest, signal_parse_scales_khz_to_hertz)
         << "Signal parse should return NaN for empty input";
 
     EXPECT_THROW(
-        m_driver->signal_parse("INVALID_SIGNAL"),
+        static_cast<void>(m_driver->signal_parse("INVALID_SIGNAL")),
         geopm::Exception
     ) << "Should throw an exception for an invalid signal name";
 }
@@ -200,7 +200,7 @@ TEST_F(UncoreFreqSysfsDriverTest, control_gen_scales_hertz_to_khz)
         << "Control generation should handle zero value correctly";
 
     EXPECT_THROW(
-        m_driver->control_gen("INVALID_CONTROL"),
+        static_cast<void>(m_driver->control_gen("INVALID_CONTROL")),
         geopm::Exception
     ) << "Should throw an exception for an invalid control name";
 }

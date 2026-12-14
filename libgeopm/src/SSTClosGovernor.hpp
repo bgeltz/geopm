@@ -39,7 +39,7 @@ namespace geopm
             ///        use this information to determine the size of
             ///        the vector to pass to adjust_platform().
             /// @return The domain with which CLOS will be governed.
-            virtual int clos_domain_type(void) const = 0;
+            [[nodiscard]] virtual int clos_domain_type(void) const = 0;
 
             /// @brief Write CLOS controls
             /// @param [in] clos_by_core Desired per-core CLOS.
@@ -48,7 +48,7 @@ namespace geopm
             /// @brief Returns true if the last call to adjust_platform
             ///        requires writing controls.
             /// @return True if platform adjustments have been made, false otherwise.
-            virtual bool do_write_batch(void) const = 0;
+            [[nodiscard]] virtual bool do_write_batch(void) const = 0;
 
             /// Enable prioritized turbo frequency and core priority
             /// features. This is a no-op if those features are not supported

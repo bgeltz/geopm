@@ -370,7 +370,7 @@ TEST_F(ApplicationSamplerTest, short_regions)
     EXPECT_EQ(1.0, short_regions[0].total_time);
     EXPECT_EQ(1.1, short_regions[1].total_time);
 
-    GEOPM_EXPECT_THROW_MESSAGE(m_app_sampler->get_short_region(3),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_app_sampler->get_short_region(3)),
                                GEOPM_ERROR_INVALID,
                                "event_signal does not match any short region handle");
 }

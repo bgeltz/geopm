@@ -117,14 +117,14 @@ namespace geopm
             ///        read_batch() must be called prior to calling
             ///        this function.
             ///        Note: uses the default batch context.
-            virtual uint64_t sample(int batch_idx) const = 0;
+            [[nodiscard]] virtual uint64_t sample(int batch_idx) const = 0;
             /// @brief Read the full 64-bit value of the MSR that was
             ///        previously added to the MSRIO with add_read().
             ///        read_batch() must be called prior to calling
             ///        this function.
             /// @param [in] batch_ctx index of batch context from which the value
             ///         will be read.
-            virtual uint64_t sample(int batch_idx, int batch_ctx) const = 0;
+            [[nodiscard]] virtual uint64_t sample(int batch_idx, int batch_ctx) const = 0;
             /// @brief Write all adjusted values.
             ///        Note: uses the default batch context.
             virtual void write_batch(void) = 0;

@@ -27,11 +27,11 @@ namespace geopm
             virtual double sample(void) = 0;
             /// @brief Read directly the value of the signal without
             ///        affecting any pushed batch signals.
-            virtual double read(void) const = 0;
+            [[nodiscard]] virtual double read(void) const = 0;
             /// @brief Set the value to be returned by sample()
             virtual void set_sample(double) {};
             /// @brief True if the signal has been sampled during this batch
-            virtual bool is_sampled(void) const {return false;};
+            [[nodiscard]] virtual bool is_sampled(void) const {return false;};
             /// @brief Discard any accumulated sampling history so that
             ///        the next call to sample() starts a new window.
             ///        Default is a no-op.

@@ -1066,7 +1066,8 @@ namespace geopm
         std::vector <std::string> unsupported_signal_names;
         m_is_perf_factor_enabled = false;
         try {
-            m_levelzero_device_pool.performance_factor(GEOPM_DOMAIN_GPU_CHIP, 0, LevelZero::M_DOMAIN_COMPUTE);
+            static_cast<void>(m_levelzero_device_pool.performance_factor(
+                GEOPM_DOMAIN_GPU_CHIP, 0, LevelZero::M_DOMAIN_COMPUTE));
             m_is_perf_factor_enabled = true;
         }
         catch (const geopm::Exception &ex) {

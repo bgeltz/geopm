@@ -31,10 +31,10 @@ namespace geopm
             PlatformIOImp &operator=(const PlatformIOImp &other) = delete;
             virtual ~PlatformIOImp() = default;
             void register_iogroup(std::shared_ptr<IOGroup> iogroup) override;
-            std::set<std::string> signal_names(void) const override;
-            std::set<std::string> control_names(void) const override;
-            int signal_domain_type(const std::string &signal_name) const override;
-            int control_domain_type(const std::string &control_name) const override;
+            [[nodiscard]] std::set<std::string> signal_names(void) const override;
+            [[nodiscard]] std::set<std::string> control_names(void) const override;
+            [[nodiscard]] int signal_domain_type(const std::string &signal_name) const override;
+            [[nodiscard]] int control_domain_type(const std::string &control_name) const override;
             int push_signal(const std::string &signal_name,
                             int domain_type,
                             int domain_idx) override;
@@ -54,11 +54,11 @@ namespace geopm
                                double setting) override;
             void save_control(void) override;
             void restore_control(void) override;
-            std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
-            std::function<std::string(double)> format_function(const std::string &signal_name) const override;
-            std::string signal_description(const std::string &signal_name) const override;
-            std::string control_description(const std::string &control_name) const override;
-            int signal_behavior(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<std::string(double)> format_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::string signal_description(const std::string &signal_name) const override;
+            [[nodiscard]] std::string control_description(const std::string &control_name) const override;
+            [[nodiscard]] int signal_behavior(const std::string &signal_name) const override;
             void save_control(const std::string &save_dir) override;
             void restore_control(const std::string &save_dir) override;
             void start_batch_server(int client_pid,
@@ -68,8 +68,8 @@ namespace geopm
                                     std::string &server_key) override;
             void stop_batch_server(int server_pid) override;
 
-            int num_signal_pushed(void) const;  // Used for testing only
-            int num_control_pushed(void) const; // Used for testing only
+            [[nodiscard]] int num_signal_pushed(void) const;  // Used for testing only
+            [[nodiscard]] int num_control_pushed(void) const; // Used for testing only
         private:
             /// @brief Push a signal that aggregates values sampled
             ///        from other signals.  The aggregation function
@@ -124,14 +124,14 @@ namespace geopm
             double sample_combined(int signal_idx);
             void adjust_combined(int control_idx, double setting);
             /// @brief Look up the IOGroup that provides the given signal.
-            std::vector<std::shared_ptr<IOGroup> > find_signal_iogroup(const std::string &signal_name) const;
+            [[nodiscard]] std::vector<std::shared_ptr<IOGroup> > find_signal_iogroup(const std::string &signal_name) const;
             /// @brief Look up the IOGroup that provides the given control.
-            std::vector<std::shared_ptr<IOGroup> > find_control_iogroup(const std::string &control_name) const;
+            [[nodiscard]] std::vector<std::shared_ptr<IOGroup> > find_control_iogroup(const std::string &control_name) const;
             /// @brief Return true if a setting should be applied over all
             ///        subdomains without adjusting the value.  If false, the
             ///        setting will be divided by the number of subdomains
             ///        before being applied.
-            bool is_control_adjust_same(const std::string &control_name) const;
+            [[nodiscard]] bool is_control_adjust_same(const std::string &control_name) const;
             bool m_is_signal_active;
             bool m_is_control_active;
             const PlatformTopo &m_platform_topo;

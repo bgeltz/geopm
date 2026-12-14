@@ -517,20 +517,20 @@ TEST_F(EnvironmentTest, invalid_ctl)
 
     m_env = geopm::make_unique<EnvironmentImp>("", "");
 
-    EXPECT_THROW(m_env->pmpi_ctl(), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(m_env->pmpi_ctl()), geopm::Exception);
 
 #ifndef GEOPM_ENABLE_MPI
     setenv("GEOPM_CTL", "process", 1);
 
     m_env = geopm::make_unique<EnvironmentImp>("", "");
 
-    EXPECT_THROW(m_env->pmpi_ctl(), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(m_env->pmpi_ctl()), geopm::Exception);
 
     setenv("GEOPM_CTL", "pthread", 1);
 
     m_env = geopm::make_unique<EnvironmentImp>("", "");
 
-    EXPECT_THROW(m_env->pmpi_ctl(), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(m_env->pmpi_ctl()), geopm::Exception);
 #endif
 }
 

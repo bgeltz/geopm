@@ -25,7 +25,7 @@ namespace geopm
             /// @param [in] phi User-input perf-energy bias
             ///
             /// @return Returns a frequency, double in Hertz
-            double recommend_frequency(const std::map<std::string, double> &nn_output, double phi)
+            [[nodiscard]] double recommend_frequency(const std::map<std::string, double> &nn_output, double phi)
                     const override;
 
         private:

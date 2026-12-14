@@ -32,14 +32,14 @@ namespace geopm
             //              node_power_request unless clamped by bounds.
             /// @return True if platform adjustments have been made, false otherwise.
             virtual void adjust_platform(double node_power_request, double &node_power_actual) = 0;
-            virtual bool do_write_batch(void) const = 0;
+            [[nodiscard]] virtual bool do_write_batch(void) const = 0;
             /// @brief Sets min and max package bounds.
             /// @param [in] min_pkg_power Minimum package power.
             /// @param [in] max_pkg_power Maximum package power.
             virtual void set_power_bounds(double min_pkg_power, double max_pkg_power) = 0;
             /// @brief Get the time window for controlling package power.
             /// @return Time window in units of seconds.
-            virtual double power_package_time_window(void) const = 0;
+            [[nodiscard]] virtual double power_package_time_window(void) const = 0;
             /// @brief Returns a unique_ptr to a concrete object
             ///        constructed using the underlying implementation
             static std::unique_ptr<PowerGovernor> make_unique(void);

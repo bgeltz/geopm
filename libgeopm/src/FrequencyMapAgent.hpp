@@ -36,19 +36,19 @@ namespace geopm
             void validate_policy(std::vector<double> &policy) const override;
             void split_policy(const std::vector<double> &in_policy,
                               std::vector<std::vector<double> > &out_policy) override;
-            bool do_send_policy(void) const override;
+            [[nodiscard]] bool do_send_policy(void) const override;
             void aggregate_sample(const std::vector<std::vector<double> > &in_sample,
                                   std::vector<double> &out_sample) override;
-            bool do_send_sample(void) const override;
+            [[nodiscard]] bool do_send_sample(void) const override;
             void adjust_platform(const std::vector<double> &in_policy) override;
-            bool do_write_batch(void) const override;
+            [[nodiscard]] bool do_write_batch(void) const override;
             void sample_platform(std::vector<double> &out_sample) override;
             void wait(void) override;
-            std::vector<std::pair<std::string, std::string> > report_header(void) const override;
-            std::vector<std::pair<std::string, std::string> > report_host(void) const override;
-            std::map<uint64_t, std::vector<std::pair<std::string, std::string> > > report_region(void) const override;
-            std::vector<std::string> trace_names(void) const override;
-            std::vector<std::function<std::string(double)> > trace_formats(void) const override;
+            [[nodiscard]] std::vector<std::pair<std::string, std::string> > report_header(void) const override;
+            [[nodiscard]] std::vector<std::pair<std::string, std::string> > report_host(void) const override;
+            [[nodiscard]] std::map<uint64_t, std::vector<std::pair<std::string, std::string> > > report_region(void) const override;
+            [[nodiscard]] std::vector<std::string> trace_names(void) const override;
+            [[nodiscard]] std::vector<std::function<std::string(double)> > trace_formats(void) const override;
             void trace_values(std::vector<double> &values) override;
             void enforce_policy(const std::vector<double> &policy) const override;
 

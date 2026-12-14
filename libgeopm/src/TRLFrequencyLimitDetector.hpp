@@ -24,9 +24,9 @@ namespace geopm
 
             void update_max_frequency_estimates(
                 const std::vector<double> &observed_core_frequencies) override;
-            std::vector<std::pair<unsigned int, double> > get_core_frequency_limits(
+            [[nodiscard]] std::vector<std::pair<unsigned int, double> > get_core_frequency_limits(
                 unsigned int core_idx) const override;
-            double get_core_low_priority_frequency(unsigned int core_idx) const override;
+            [[nodiscard]] double get_core_low_priority_frequency(unsigned int core_idx) const override;
 
         private:
             unsigned int m_package_count;

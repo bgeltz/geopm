@@ -85,7 +85,7 @@ TEST_F(EpochIOGroupTest, valid_signals)
     // invalid inputs
     EXPECT_FALSE(m_group->is_valid_signal("INVALID"));
     EXPECT_FALSE(signal_names.find("INVALID") != signal_names.end());
-    EXPECT_THROW(m_group->signal_description("INVALID"), Exception);
+    EXPECT_THROW(static_cast<void>(m_group->signal_description("INVALID")), Exception);
     EXPECT_EQ(GEOPM_DOMAIN_INVALID, m_group->signal_domain_type("INVALID"));
     EXPECT_THROW(m_group->push_signal("INVALID", GEOPM_DOMAIN_CPU, 0), Exception);
     EXPECT_THROW(m_group->push_signal("EPOCH_COUNT", GEOPM_DOMAIN_BOARD, 0), Exception);
@@ -95,8 +95,8 @@ TEST_F(EpochIOGroupTest, valid_signals)
     EXPECT_THROW(m_group->read_signal("EPOCH_COUNT", GEOPM_DOMAIN_BOARD, 0), Exception);
     EXPECT_THROW(m_group->read_signal("EPOCH_COUNT", GEOPM_DOMAIN_CPU, -1), Exception);
     EXPECT_THROW(m_group->read_signal("EPOCH_COUNT", GEOPM_DOMAIN_CPU, m_num_cpu), Exception);
-    EXPECT_THROW(m_group->agg_function("INVALID"), Exception);
-    EXPECT_THROW(m_group->format_function("INVALID"), Exception);
+    EXPECT_THROW(static_cast<void>(m_group->agg_function("INVALID")), Exception);
+    EXPECT_THROW(static_cast<void>(m_group->format_function("INVALID")), Exception);
 }
 
 TEST_F(EpochIOGroupTest, read_batch)

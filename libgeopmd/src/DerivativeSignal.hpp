@@ -28,7 +28,7 @@ namespace geopm
             virtual ~DerivativeSignal() = default;
             void setup_batch(void) override;
             double sample(void) override;
-            double read(void) const override;
+            [[nodiscard]] double read(void) const override;
             void reset(void) override;
         private:
             struct m_sample_s {

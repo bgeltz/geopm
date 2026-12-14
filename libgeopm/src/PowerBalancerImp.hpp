@@ -26,11 +26,11 @@ namespace geopm
             /// @brief Destroy a PowerBalancerImp object.
             virtual ~PowerBalancerImp() = default;
             void power_cap(double cap) override;
-            double power_cap(void) const override;
-            double power_limit(void) const override;
+            [[nodiscard]] double power_cap(void) const override;
+            [[nodiscard]] double power_limit(void) const override;
             void power_limit_adjusted(double limit) override;
             bool is_runtime_stable(double measured_runtime) override;
-            double runtime_sample(void) const override;
+            [[nodiscard]] double runtime_sample(void) const override;
             void calculate_runtime_sample(void) override;
             void target_runtime(double largest_runtime) override;
             bool is_target_met(double measured_runtime) override;

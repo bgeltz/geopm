@@ -20,13 +20,13 @@ namespace geopm
             DrmGpuTopo() = delete;
             DrmGpuTopo(const std::string &drm_directory);
             virtual ~DrmGpuTopo() = default;
-            int num_gpu(void) const override;
-            int num_gpu(int domain) const override;
-            std::set<int> cpu_affinity_ideal(int gpu_idx) const override;
-            std::set<int> cpu_affinity_ideal(int domain, int gpu_idx) const override;
-            std::string gt_path(int gpu_chip_idx) const;
-            std::string card_path(int gpu_idx) const;
-            std::string driver_name() const;
+            [[nodiscard]] int num_gpu(void) const override;
+            [[nodiscard]] int num_gpu(int domain) const override;
+            [[nodiscard]] std::set<int> cpu_affinity_ideal(int gpu_idx) const override;
+            [[nodiscard]] std::set<int> cpu_affinity_ideal(int domain, int gpu_idx) const override;
+            [[nodiscard]] std::string gt_path(int gpu_chip_idx) const;
+            [[nodiscard]] std::string card_path(int gpu_idx) const;
+            [[nodiscard]] std::string driver_name() const;
         private:
             // Name of the driver that this DrmGpuTopo maps
             std::string m_driver_name;

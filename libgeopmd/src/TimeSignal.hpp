@@ -25,7 +25,7 @@ namespace geopm
             virtual ~TimeSignal() = default;
             void setup_batch(void) override;
             double sample(void) override;
-            double read(void) const override;
+            [[nodiscard]] double read(void) const override;
         private:
             std::shared_ptr<geopm_time_s> m_time_zero;
             std::shared_ptr<double> m_time_batch;

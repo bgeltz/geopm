@@ -36,7 +36,7 @@ namespace geopm
             virtual bool do_shutdown(void) = 0;
             /// @brief Returns the set of region names recorded by the
             ///        application.
-            virtual std::set<std::string> region_name_set(void) const = 0;
+            [[nodiscard]] virtual std::set<std::string> region_name_set(void) const = 0;
     };
 
     class ApplicationIOImp : public ApplicationIO
@@ -51,7 +51,7 @@ namespace geopm
             virtual ~ApplicationIOImp();
             std::vector<int> connect(void) override;
             bool do_shutdown(void) override;
-            std::set<std::string> region_name_set(void) const override;
+            [[nodiscard]] std::set<std::string> region_name_set(void) const override;
         private:
             std::set<int> get_profile_pids(void);
             static constexpr size_t M_SHMEM_REGION_SIZE = 2*1024*1024;

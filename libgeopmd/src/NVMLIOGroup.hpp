@@ -28,12 +28,12 @@ namespace geopm
                         const NVMLDevicePool &device_pool,
                         std::shared_ptr<SaveControl> save_control);
             virtual ~NVMLIOGroup() = default;
-            std::set<std::string> signal_names(void) const override;
-            std::set<std::string> control_names(void) const override;
-            bool is_valid_signal(const std::string &signal_name) const override;
-            bool is_valid_control(const std::string &control_name) const override;
-            int signal_domain_type(const std::string &signal_name) const override;
-            int control_domain_type(const std::string &control_name) const override;
+            [[nodiscard]] std::set<std::string> signal_names(void) const override;
+            [[nodiscard]] std::set<std::string> control_names(void) const override;
+            [[nodiscard]] bool is_valid_signal(const std::string &signal_name) const override;
+            [[nodiscard]] bool is_valid_control(const std::string &control_name) const override;
+            [[nodiscard]] int signal_domain_type(const std::string &signal_name) const override;
+            [[nodiscard]] int control_domain_type(const std::string &control_name) const override;
             int push_signal(const std::string &signal_name, int domain_type, int domain_idx)  override;
             int push_control(const std::string &control_name, int domain_type, int domain_idx) override;
             void read_batch(void) override;
@@ -44,22 +44,22 @@ namespace geopm
             void write_control(const std::string &control_name, int domain_type, int domain_idx, double setting) override;
             void save_control(void) override;
             void restore_control(void) override;
-            std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
-            std::function<std::string(double)> format_function(const std::string &signal_name) const override;
-            std::string signal_description(const std::string &signal_name) const override;
-            std::string control_description(const std::string &control_name) const override;
-            int signal_behavior(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<double(const std::vector<double> &)> agg_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<std::string(double)> format_function(const std::string &signal_name) const override;
+            [[nodiscard]] std::string signal_description(const std::string &signal_name) const override;
+            [[nodiscard]] std::string control_description(const std::string &control_name) const override;
+            [[nodiscard]] int signal_behavior(const std::string &signal_name) const override;
             void save_control(const std::string &save_path) override;
             void restore_control(const std::string &save_path) override;
-            std::string name(void) const override;
+            [[nodiscard]] std::string name(void) const override;
             static std::string plugin_name(void);
             static std::unique_ptr<geopm::IOGroup> make_plugin(void);
         private:
             void register_signal_alias(const std::string &alias_name, const std::string &signal_name);
             void register_control_alias(const std::string &alias_name, const std::string &control_name);
 
-            std::map<pid_t, double> gpu_process_map(void) const;
-            double cpu_gpu_affinity(int cpu_idx, std::map<pid_t, double> process_map) const;
+            [[nodiscard]] std::map<pid_t, double> gpu_process_map(void) const;
+            [[nodiscard]] double cpu_gpu_affinity(int cpu_idx, std::map<pid_t, double> process_map) const;
 
             static const std::string M_PLUGIN_NAME;
             static const std::string M_NAME_PREFIX;

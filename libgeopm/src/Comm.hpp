@@ -39,24 +39,24 @@ namespace geopm
             static std::vector<std::string> comm_names(void);
             static std::unique_ptr<Comm> make_unique(const std::string &comm_name);
             static std::unique_ptr<Comm> make_unique(void);
-            virtual std::shared_ptr<Comm> split() const = 0;
-            virtual std::shared_ptr<Comm> split(int color, int key) const = 0;
-            virtual std::shared_ptr<Comm> split(const std::string &tag, int split_type) const = 0;
-            virtual std::shared_ptr<Comm> split(std::vector<int> dimensions, std::vector<int> periods, bool is_reorder) const = 0;
-            virtual std::shared_ptr<Comm> split_cart(std::vector<int> dimensions) const = 0;
+            [[nodiscard]] virtual std::shared_ptr<Comm> split() const = 0;
+            [[nodiscard]] virtual std::shared_ptr<Comm> split(int color, int key) const = 0;
+            [[nodiscard]] virtual std::shared_ptr<Comm> split(const std::string &tag, int split_type) const = 0;
+            [[nodiscard]] virtual std::shared_ptr<Comm> split(std::vector<int> dimensions, std::vector<int> periods, bool is_reorder) const = 0;
+            [[nodiscard]] virtual std::shared_ptr<Comm> split_cart(std::vector<int> dimensions) const = 0;
 
-            virtual bool comm_supported(const std::string &description) const = 0;
+            [[nodiscard]] virtual bool comm_supported(const std::string &description) const = 0;
 
             // Introspection
             /// @brief Process rank within Cartesian communicator
             ///
             /// @param [in] coords Coordinate of Cartesian communicator member
             ///        whose rank we wish to know.
-            virtual int cart_rank(const std::vector<int> &coords) const = 0;
+            [[nodiscard]] virtual int cart_rank(const std::vector<int> &coords) const = 0;
             /// @brief Process rank within communicator
-            virtual int rank(void) const = 0;
+            [[nodiscard]] virtual int rank(void) const = 0;
             /// @brief Number of ranks in the communicator
-            virtual int num_rank(void) const = 0;
+            [[nodiscard]] virtual int num_rank(void) const = 0;
             /// @brief Populate vector of optimal dimensions given the number of ranks the communicator
             ///
             /// @param [in] num_ranks Number of ranks that must fit in Cartesian grid.
@@ -113,7 +113,7 @@ namespace geopm
             ///        The size of this vector should equal the number of dimensions
             ///        that the Cartesian communicator was created with.
             virtual void coordinate(int rank, std::vector<int> &coord) const = 0;
-            virtual std::vector<int> coordinate(int rank) const = 0;
+            [[nodiscard]] virtual std::vector<int> coordinate(int rank) const = 0;
             // Collective communication
             /// @brief Barrier for all ranks
             virtual void barrier(void) const = 0;
@@ -129,7 +129,7 @@ namespace geopm
             ///        the same input and return true/false accordingly.
             ///
             /// @param [in] is_true Boolean value to be reduced from all ranks.
-            virtual bool test(bool is_true) const = 0;
+            [[nodiscard]] virtual bool test(bool is_true) const = 0;
             /// @brief Reduce distributed messages across all ranks using specified operation, store result on all ranks
             ///
             /// @param [in] send_buf Start address of memory buffer to be transmitted.

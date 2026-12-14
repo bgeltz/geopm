@@ -506,7 +506,7 @@ TEST_F(MSRIOGroupTest, valid_signal_format)
     func = m_msrio_group->format_function("MSR::PERF_STATUS#");
     EXPECT_TRUE(is_format_raw64(func));
 
-    GEOPM_EXPECT_THROW_MESSAGE(m_msrio_group->format_function("INVALID"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_msrio_group->format_function("INVALID")),
                                GEOPM_ERROR_INVALID, "not valid for MSRIOGroup");
 }
 

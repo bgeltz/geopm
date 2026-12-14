@@ -37,13 +37,13 @@ namespace geopm
             /// @brief Get the current hint bits for a CPU.
             /// @param [in] cpu_idx Index of the Linux logical CPU.
             /// @return The current hint for the given CPU.
-            virtual uint64_t get_hint(int cpu_idx) const = 0;
+            [[nodiscard]] virtual uint64_t get_hint(int cpu_idx) const = 0;
             /// @brief Set the hash and hint of the region currently
             ///        running on a CPU.
             virtual void set_hash(int cpu_idx, uint64_t hash, uint64_t hint) = 0;
             /// @brief Get the hash of the region currently running on
             ///        a CPU.
-            virtual uint64_t get_hash(int cpu_idx) const = 0;
+            [[nodiscard]] virtual uint64_t get_hash(int cpu_idx) const = 0;
             virtual void reset_work_units(int cpu_idx) = 0;
             /// @brief Reset the total work units for all threads to
             ///        be completed as part of a parallel region.
@@ -60,7 +60,7 @@ namespace geopm
             /// @param [in] cpu_idx Index of the Linux logical CPU.
             /// @return Fraction of the total work completed by this
             ///         CPU.
-            virtual double get_progress_cpu(int cpu_idx) const = 0;
+            [[nodiscard]] virtual double get_progress_cpu(int cpu_idx) const = 0;
             /// @brief Updates the local memory with the latest values from
             ///        the shared memory.  Any calls to get methods will use
             ///        these values until the cache is updated again.
@@ -94,13 +94,13 @@ namespace geopm
                                  std::shared_ptr<SharedMemory> shmem);
             virtual ~ApplicationStatusImp() = default;
             void set_hint(int cpu_idx, uint64_t hint) override;
-            uint64_t get_hint(int cpu_idx) const override;
+            [[nodiscard]] uint64_t get_hint(int cpu_idx) const override;
             void set_hash(int cpu_idx, uint64_t hash, uint64_t hint) override;
-            uint64_t get_hash(int cpu_idx) const override;
+            [[nodiscard]] uint64_t get_hash(int cpu_idx) const override;
             void reset_work_units(int cpu_idx) override;
             void set_total_work_units(int cpu_idx, int work_units) override;
             void increment_work_unit(int cpu_idx) override;
-            double get_progress_cpu(int cpu_idx) const override;
+            [[nodiscard]] double get_progress_cpu(int cpu_idx) const override;
             void update_cache(void) override;
         private:
             // These fields must all be 32-bit int

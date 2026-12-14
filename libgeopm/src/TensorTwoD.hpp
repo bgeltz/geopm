@@ -66,11 +66,11 @@ namespace geopm
             /// @brief Get number of rows in the 2D tensor
             ///
             /// @return Number of rows of the 2D tensor
-            size_t get_rows() const;
+            [[nodiscard]] size_t get_rows() const;
             /// @brief get number of columns in 2D tensor
             ///
             /// @return Number of columns in the 2D tensor
-            size_t get_cols() const;
+            [[nodiscard]] size_t get_cols() const;
             /// @brief Set dimensions of 2D tensor
             ///
             /// @param [in] rows The number of "rows" or 1D tensors
@@ -118,7 +118,7 @@ namespace geopm
             /// @brief Return the tensor as a vector of tensors.
             ///
             /// @return Returns the contents of the tensor.
-            const std::vector<TensorOneD> &get_data() const;
+            [[nodiscard]] const std::vector<TensorOneD> &get_data() const;
 
             /// @brief Set the contents as a vector of tensors.
             void set_data(const std::vector<TensorOneD> &);

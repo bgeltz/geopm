@@ -25,11 +25,11 @@ namespace geopm
             static std::unique_ptr<Cpuid> make_unique(void);
             Cpuid() = default;
             virtual ~Cpuid() = default;
-            virtual int cpuid(void) const = 0;
-            virtual bool is_hwp_supported(void) const = 0;
-            virtual double freq_sticker(void) const = 0;
-            virtual rdt_info_s rdt_info(void) const = 0;
-            virtual uint32_t pmc_bit_width(void) const = 0;
+            [[nodiscard]] virtual int cpuid(void) const = 0;
+            [[nodiscard]] virtual bool is_hwp_supported(void) const = 0;
+            [[nodiscard]] virtual double freq_sticker(void) const = 0;
+            [[nodiscard]] virtual rdt_info_s rdt_info(void) const = 0;
+            [[nodiscard]] virtual uint32_t pmc_bit_width(void) const = 0;
     };
 }
 

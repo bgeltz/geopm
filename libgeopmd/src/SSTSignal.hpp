@@ -49,7 +49,7 @@ namespace geopm
 
             void setup_batch(void) override;
             double sample(void) override;
-            double read(void) const override;
+            [[nodiscard]] double read(void) const override;
         private:
             std::shared_ptr<geopm::SSTIO> m_sstio;
             SignalType m_signal_type;

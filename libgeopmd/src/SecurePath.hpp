@@ -37,8 +37,8 @@ namespace geopm
             virtual ~SecurePath();
 
             /// @brief Accessor for path under procfs
-            std::string secure_path(void) const;
-            std::string original_path(void) const;
+            [[nodiscard]] std::string secure_path(void) const;
+            [[nodiscard]] std::string original_path(void) const;
 
         private:
             int m_fd;

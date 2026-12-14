@@ -113,7 +113,7 @@ TEST_F(PolicyStoreImpTest, update_policy)
 
     // Test that an entry can be removed
     policy_store.set_best("agent_with_policy", "myprofile", {});
-    EXPECT_THROW(policy_store.get_best("agent_with_policy", "myprofile"), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(policy_store.get_best("agent_with_policy", "myprofile")), geopm::Exception);
 
     // Test that trailing values no longer exist when an update shrinks the vector
     static const std::vector<double> policy1_trim_end = { 2, 3 };
@@ -171,7 +171,7 @@ TEST_F(PolicyStoreImpTest, table_precedence)
     // agent expects a policy
     policy_store.set_best("agent_with_policy", "unoptimizedprofile", {});
     policy_store.set_default("agent_with_policy", {});
-    EXPECT_THROW(policy_store.get_best("agent_with_policy", "unoptimizedprofile"),
+    EXPECT_THROW(static_cast<void>(policy_store.get_best("agent_with_policy", "unoptimizedprofile")),
                  geopm::Exception);
 
     // unknown agent is invalid

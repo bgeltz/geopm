@@ -43,8 +43,8 @@ namespace geopm
             ///        been recorded since the last call to
             ///        update_records().
             /// @return Vector of application event records.
-            virtual std::vector<record_s> get_records(void) const = 0;
-            virtual short_region_s get_short_region(uint64_t event_signal) const = 0;
+            [[nodiscard]] virtual std::vector<record_s> get_records(void) const = 0;
+            [[nodiscard]] virtual short_region_s get_short_region(uint64_t event_signal) const = 0;
             /// @brief Get the region hash associated with a CPU.
             ///
             /// Returns the most recently sampled value for the region
@@ -56,7 +56,7 @@ namespace geopm
             /// @param [in] cpu_idx The index of the linux logical CPU
             ///        to query.
             /// @return The region hash associated with the CPU.
-            virtual uint64_t cpu_region_hash(int cpu_idx) const = 0;
+            [[nodiscard]] virtual uint64_t cpu_region_hash(int cpu_idx) const = 0;
             /// @brief Get the hint associated with a CPU.
             ///
             /// Returns the most recently sampled value for the hint
@@ -68,7 +68,7 @@ namespace geopm
             /// @param [in] cpu_idx The index of the linux logical CPU
             ///        to query.
             /// @return The hint associated with the CPU.
-            virtual uint64_t cpu_hint(int cpu_idx) const = 0;
+            [[nodiscard]] virtual uint64_t cpu_hint(int cpu_idx) const = 0;
             /// @brief Get the amount of time a CPU has been measured
             ///        running with a hint.
             ///
@@ -85,7 +85,7 @@ namespace geopm
             ///
             /// @return The total time in seconds since the
             ///         applications started.
-            virtual double cpu_hint_time(int cpu_idx, uint64_t hint) const = 0;
+            [[nodiscard]] virtual double cpu_hint_time(int cpu_idx, uint64_t hint) const = 0;
             /// @brief Get the progress reported on a CPU.
             ///
             /// Returns the most recently sampled value for the
@@ -102,7 +102,7 @@ namespace geopm
             ///
             /// @return Value between 0.0 and 1.0 representing the
             ///         fraction of work completed, or NAN.
-            virtual double cpu_progress(int cpu_idx) const = 0;
+            [[nodiscard]] virtual double cpu_progress(int cpu_idx) const = 0;
             /// @brief Connect with an application using a key
             ///
             /// Called by the Controller to set up all channels of
@@ -110,11 +110,11 @@ namespace geopm
             /// string as a key.
             ///
             virtual void connect(const std::vector<int> &client_pids) = 0;
-            virtual std::vector<int> client_pids(void) const = 0;
-            virtual std::set<int> client_cpu_set(int client_pid) const = 0;
-            virtual bool do_shutdown(void) const = 0;
-            virtual double total_time(void) const = 0;
-            virtual double overhead_time(void) const = 0;
+            [[nodiscard]] virtual std::vector<int> client_pids(void) const = 0;
+            [[nodiscard]] virtual std::set<int> client_cpu_set(int client_pid) const = 0;
+            [[nodiscard]] virtual bool do_shutdown(void) const = 0;
+            [[nodiscard]] virtual double total_time(void) const = 0;
+            [[nodiscard]] virtual double overhead_time(void) const = 0;
         protected:
             ApplicationSampler() = default;
         private:

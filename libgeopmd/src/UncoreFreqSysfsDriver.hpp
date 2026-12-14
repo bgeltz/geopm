@@ -32,12 +32,12 @@ namespace geopm
             UncoreFreqSysfsDriver();
             UncoreFreqSysfsDriver(const std::string &uncore_directory);
             virtual ~UncoreFreqSysfsDriver() = default;
-            int domain_type(const std::string &name) const override;
+            [[nodiscard]] int domain_type(const std::string &name) const override;
             std::string attribute_path(const std::string &name, int domain_idx) override;
-            std::function<double(const std::string &)> signal_parse(const std::string &signal_name) const override;
-            std::function<std::string(double)> control_gen(const std::string &control_name) const override;
-            std::string driver(void) const override;
-            std::map<std::string, properties_s> properties(void) const override;
+            [[nodiscard]] std::function<double(const std::string &)> signal_parse(const std::string &signal_name) const override;
+            [[nodiscard]] std::function<std::string(double)> control_gen(const std::string &control_name) const override;
+            [[nodiscard]] std::string driver(void) const override;
+            [[nodiscard]] std::map<std::string, properties_s> properties(void) const override;
             static std::string plugin_name(void);
             static std::unique_ptr<IOGroup> make_plugin(void);
 

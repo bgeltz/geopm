@@ -40,7 +40,7 @@ namespace geopm
             ///
             /// @return A sigset_t that is zeroed except for
             ///         specified signals
-            virtual sigset_t make_sigset(const std::set<int> &signal_set) const = 0;
+            [[nodiscard]] virtual sigset_t make_sigset(const std::set<int> &signal_set) const = 0;
 
             /// @brief Extract the signal number, signal value integer
             ///        and sending PID from a siginfo_t struct to
@@ -49,7 +49,7 @@ namespace geopm
             /// @param info [in]: see sigaction(2) man page
             ///
             /// @return m_info_s reduced information set from siginfo_t struct
-            virtual m_info_s reduce_info(const siginfo_t &info) const = 0;
+            [[nodiscard]] virtual m_info_s reduce_info(const siginfo_t &info) const = 0;
 
             //------------------------------------------------------------------
             // Functions below here are wrappers around signal(7)
@@ -127,8 +127,8 @@ namespace geopm
         public:
             POSIXSignalImp() = default;
             virtual ~POSIXSignalImp() = default;
-            sigset_t make_sigset(const std::set<int> &signal_set) const override;
-            m_info_s reduce_info(const siginfo_t &info) const override;
+            [[nodiscard]] sigset_t make_sigset(const std::set<int> &signal_set) const override;
+            [[nodiscard]] m_info_s reduce_info(const siginfo_t &info) const override;
             int sig_wait_info(const sigset_t *sigset,
                               siginfo_t *info) const override;
             int sig_timed_wait(const sigset_t *sigset, siginfo_t *info,

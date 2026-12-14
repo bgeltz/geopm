@@ -57,7 +57,7 @@ namespace geopm
             /// @brief Called by Controller to determine if new policy values
             ///        should be sent down the tree to the Agent's children.
             /// @return True if the policy has been updated since last call.
-            virtual bool do_send_policy(void) const = 0;
+            [[nodiscard]] virtual bool do_send_policy(void) const = 0;
             /// @brief Aggregate samples from children for the next
             ///        level up the tree.
             /// @param [in] in_sample Vector of sample vectors, one
@@ -67,7 +67,7 @@ namespace geopm
             virtual void aggregate_sample(const std::vector<std::vector<double> > &in_sample,
                                           std::vector<double> &out_sample) = 0;
             /// @return True if new samples were read since last call.
-            virtual bool do_send_sample(void) const = 0;
+            [[nodiscard]] virtual bool do_send_sample(void) const = 0;
             /// @brief Adjust the platform settings based the policy
             ///        from above.
             /// @param [in] policy Settings for each control in the
@@ -76,7 +76,7 @@ namespace geopm
             /// @brief Called by the Controller to decide whether to call
             ///        write_batch() to update platform controls.
             /// @return True if platform was adjusted, false otherwise.
-            virtual bool do_write_batch(void) const = 0;
+            [[nodiscard]] virtual bool do_write_batch(void) const = 0;
             /// @brief Read signals from the platform and
             ///        interpret/aggregate these signals to create a
             ///        sample which can be sent up the tree.
@@ -89,15 +89,15 @@ namespace geopm
             virtual void wait(void) = 0;
             /// @brief Custom fields that will be added to the report
             ///        header when this agent is used.
-            virtual std::vector<std::pair<std::string, std::string> > report_header(void) const = 0;
+            [[nodiscard]] virtual std::vector<std::pair<std::string, std::string> > report_header(void) const = 0;
             /// @brief Custom fields for the host section of the report.
-            virtual std::vector<std::pair<std::string, std::string> > report_host(void) const = 0;
+            [[nodiscard]] virtual std::vector<std::pair<std::string, std::string> > report_host(void) const = 0;
             /// @brief Custom fields for each region in the report.
-            virtual std::map<uint64_t, std::vector<std::pair<std::string, std::string> > > report_region(void) const = 0;
+            [[nodiscard]] virtual std::map<uint64_t, std::vector<std::pair<std::string, std::string> > > report_region(void) const = 0;
             /// @brief Column headers to be added to the trace.
-            virtual std::vector<std::string> trace_names(void) const = 0;
+            [[nodiscard]] virtual std::vector<std::string> trace_names(void) const = 0;
             /// @brief Returns format string for each column added to the trace
-            virtual std::vector<std::function<std::string(double)> > trace_formats(void) const;
+            [[nodiscard]] virtual std::vector<std::function<std::string(double)> > trace_formats(void) const;
             /// @brief Called by Controller to get latest values to be
             ///        added to the trace.
             virtual void trace_values(std::vector<double> &values) = 0;

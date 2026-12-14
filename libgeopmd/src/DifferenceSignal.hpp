@@ -24,7 +24,7 @@ namespace geopm
             virtual ~DifferenceSignal() = default;
             void setup_batch(void) override;
             double sample(void) override;
-            double read(void) const override;
+            [[nodiscard]] double read(void) const override;
         private:
             std::shared_ptr<Signal> m_minuend;
             std::shared_ptr<Signal> m_subtrahend;

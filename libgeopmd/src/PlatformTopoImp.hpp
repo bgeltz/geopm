@@ -24,11 +24,11 @@ namespace geopm
             PlatformTopoImp(const std::string &test_cache_file_name,
                             std::shared_ptr<ServiceProxy> service_proxy);
             virtual ~PlatformTopoImp() = default;
-            int num_domain(int domain_type) const override;
-            int domain_idx(int domain_type,
+            [[nodiscard]] int num_domain(int domain_type) const override;
+            [[nodiscard]] int domain_idx(int domain_type,
                            int cpu_idx) const override;
-            bool is_nested_domain(int inner_domain, int outer_domain) const override;
-            std::set<int> domain_nested(int inner_domain, int outer_domain, int outer_idx) const override;
+            [[nodiscard]] bool is_nested_domain(int inner_domain, int outer_domain) const override;
+            [[nodiscard]] std::set<int> domain_nested(int inner_domain, int outer_domain, int outer_idx) const override;
             static void create_cache();
             static void create_cache(const std::string &cache_file_name);
             static void create_cache(const std::string &cache_file_name, const GPUTopo &gtopo);
@@ -37,7 +37,7 @@ namespace geopm
             static const std::string M_SERVICE_CACHE_FILE_NAME;
             /// @brief Get the set of Linux logical CPUs associated
             ///        with the indexed domain.
-            std::set<int> domain_cpus(int domain_type,
+            [[nodiscard]] std::set<int> domain_cpus(int domain_type,
                                       int domain_idx) const;
 
             void lscpu(std::map<std::string, std::string> &lscpu_map);

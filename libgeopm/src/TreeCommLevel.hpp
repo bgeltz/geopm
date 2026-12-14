@@ -17,7 +17,7 @@ namespace geopm
             TreeCommLevel() = default;
             virtual ~TreeCommLevel() = default;
             /// @brief Returns the rank for this level.
-            virtual int level_rank(void) const = 0;
+            [[nodiscard]] virtual int level_rank(void) const = 0;
             /// @brief Send samples up to the parent.
             virtual void send_up(const std::vector<double> &sample) = 0;
             /// @brief Send policies down to children.
@@ -28,7 +28,7 @@ namespace geopm
             virtual bool receive_down(std::vector<double> &policy) = 0;
             /// @brief Returns the total number of bytes sent at this
             ///        level.
-            virtual size_t overhead_send(void) const = 0;
+            [[nodiscard]] virtual size_t overhead_send(void) const = 0;
     };
 
     class Comm;
@@ -40,12 +40,12 @@ namespace geopm
             TreeCommLevelImp(const TreeCommLevelImp &other) = delete;
             TreeCommLevelImp &operator=(const TreeCommLevelImp &other) = delete;
             virtual ~TreeCommLevelImp();
-            int level_rank(void) const override;
+            [[nodiscard]] int level_rank(void) const override;
             void send_up(const std::vector<double> &sample) override;
             void send_down(const std::vector<std::vector<double> > &policy) override;
             bool receive_up(std::vector<std::vector<double> > &sample) override;
             bool receive_down(std::vector<double> &policy) override;
-            size_t overhead_send(void) const override;
+            [[nodiscard]] size_t overhead_send(void) const override;
         private:
             void create_window();
             std::shared_ptr<Comm> m_comm;

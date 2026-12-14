@@ -375,7 +375,7 @@ TEST_F(PlatformTopoTest, hsw_num_domain)
     EXPECT_EQ(0, topo.num_domain(GEOPM_DOMAIN_PACKAGE_INTEGRATED_GPU));
     EXPECT_EQ(0, topo.num_domain(GEOPM_DOMAIN_GPU_CHIP));
 
-    EXPECT_THROW(topo.num_domain(GEOPM_DOMAIN_INVALID), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.num_domain(GEOPM_DOMAIN_INVALID)), geopm::Exception);
 }
 
 TEST_F(PlatformTopoTest, knl_num_domain)
@@ -420,7 +420,7 @@ TEST_F(PlatformTopoTest, gpu_num_domain)
     EXPECT_EQ(0, topo.num_domain(GEOPM_DOMAIN_PACKAGE_INTEGRATED_GPU));
     EXPECT_EQ(12, topo.num_domain(GEOPM_DOMAIN_GPU_CHIP));
 
-    EXPECT_THROW(topo.num_domain(GEOPM_DOMAIN_INVALID), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.num_domain(GEOPM_DOMAIN_INVALID)), geopm::Exception);
 }
 
 TEST_F(PlatformTopoTest, arm_num_domain)
@@ -550,10 +550,10 @@ void PlatformTopoTest::check_bdx_domain_idx(std::string file_name, std::shared_p
     for (int cpu_idx = 0; cpu_idx < 72; ++cpu_idx) {
         EXPECT_EQ(cpu_idx, topo.domain_idx(GEOPM_DOMAIN_CPU, cpu_idx));
     }
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_CPU, 72), geopm::Exception);
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_CPU, 90), geopm::Exception);
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_CPU, -18), geopm::Exception);
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_INVALID, 0), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_CPU, 72)), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_CPU, 90)), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_CPU, -18)), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_INVALID, 0)), geopm::Exception);
 
     std::set<int> cpu_set_node0 = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
                                    36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53};
@@ -566,12 +566,12 @@ void PlatformTopoTest::check_bdx_domain_idx(std::string file_name, std::shared_p
         EXPECT_EQ(1, topo.domain_idx(GEOPM_DOMAIN_MEMORY, cpu_idx));
     }
 
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_MEMORY, 0), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_MEMORY, 0)), geopm::Exception);
 
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_MEMORY, 0), geopm::Exception);
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_NIC, 0), geopm::Exception);
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_NIC, 0), geopm::Exception);
-    EXPECT_THROW(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_GPU, 0), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_MEMORY, 0)), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_NIC, 0)), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_NIC, 0)), geopm::Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_idx(GEOPM_DOMAIN_PACKAGE_INTEGRATED_GPU, 0)), geopm::Exception);
 }
 
 TEST_F(PlatformTopoTest, bdx_is_nested_domain)
@@ -710,8 +710,8 @@ TEST_F(PlatformTopoTest, bdx_domain_nested)
                                         GEOPM_DOMAIN_CORE, 1);
     EXPECT_EQ(idx_set_expect, idx_set_actual);
 
-    EXPECT_THROW(topo.domain_nested(GEOPM_DOMAIN_CORE,
-                                    GEOPM_DOMAIN_CPU, 0),
+    EXPECT_THROW(static_cast<void>(topo.domain_nested(GEOPM_DOMAIN_CORE,
+                                    GEOPM_DOMAIN_CPU, 0)),
                  Exception);
 
     // Package
@@ -730,8 +730,8 @@ TEST_F(PlatformTopoTest, bdx_domain_nested)
                                         GEOPM_DOMAIN_PACKAGE, 1);
     EXPECT_EQ(idx_set_expect, idx_set_actual);
 
-    EXPECT_THROW(topo.domain_nested(GEOPM_DOMAIN_PACKAGE,
-                                    GEOPM_DOMAIN_CPU, 0),
+    EXPECT_THROW(static_cast<void>(topo.domain_nested(GEOPM_DOMAIN_PACKAGE,
+                                    GEOPM_DOMAIN_CPU, 0)),
                  Exception);
 
     // Board Memory
@@ -750,8 +750,8 @@ TEST_F(PlatformTopoTest, bdx_domain_nested)
                                         GEOPM_DOMAIN_MEMORY, 1);
     EXPECT_EQ(idx_set_expect, idx_set_actual);
 
-    EXPECT_THROW(topo.domain_nested(GEOPM_DOMAIN_MEMORY,
-                                    GEOPM_DOMAIN_CPU, 0),
+    EXPECT_THROW(static_cast<void>(topo.domain_nested(GEOPM_DOMAIN_MEMORY,
+                                    GEOPM_DOMAIN_CPU, 0)),
                  Exception);
 
     // Board
@@ -761,14 +761,14 @@ TEST_F(PlatformTopoTest, bdx_domain_nested)
     EXPECT_EQ(idx_set_expect, idx_set_actual);
 
     // TODO: still to be implemented
-    EXPECT_THROW(topo.domain_nested(GEOPM_DOMAIN_CPU,
-                                    GEOPM_DOMAIN_PACKAGE_INTEGRATED_MEMORY, 0), Exception);
-    EXPECT_THROW(topo.domain_nested(GEOPM_DOMAIN_CPU,
-                                    GEOPM_DOMAIN_PACKAGE_INTEGRATED_GPU, 0), Exception);
-    EXPECT_THROW(topo.domain_nested(GEOPM_DOMAIN_CPU,
-                                    GEOPM_DOMAIN_PACKAGE_INTEGRATED_NIC, 0), Exception);
-    EXPECT_THROW(topo.domain_nested(GEOPM_DOMAIN_CPU,
-                                    GEOPM_DOMAIN_NIC, 0), Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_nested(GEOPM_DOMAIN_CPU,
+                                    GEOPM_DOMAIN_PACKAGE_INTEGRATED_MEMORY, 0)), Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_nested(GEOPM_DOMAIN_CPU,
+                                    GEOPM_DOMAIN_PACKAGE_INTEGRATED_GPU, 0)), Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_nested(GEOPM_DOMAIN_CPU,
+                                    GEOPM_DOMAIN_PACKAGE_INTEGRATED_NIC, 0)), Exception);
+    EXPECT_THROW(static_cast<void>(topo.domain_nested(GEOPM_DOMAIN_CPU,
+                                    GEOPM_DOMAIN_NIC, 0)), Exception);
 }
 
 TEST_F(PlatformTopoTest, parse_error)

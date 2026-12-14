@@ -28,55 +28,55 @@ namespace geopm
         public:
             LevelZeroImp();
             virtual ~LevelZeroImp();
-            int num_gpu(void) const override;
-            int num_gpu(int domain) const override;
-            int frequency_domain_count(unsigned int l0_device_idx,
+            [[nodiscard]] int num_gpu(void) const override;
+            [[nodiscard]] int num_gpu(int domain) const override;
+            [[nodiscard]] int frequency_domain_count(unsigned int l0_device_idx,
                                        int domain) const override;
-            double frequency_status(unsigned int l0_device_idx,
+            [[nodiscard]] double frequency_status(unsigned int l0_device_idx,
                                     int l0_domain, int l0_domain_idx) const override;
-            double frequency_efficient(unsigned int l0_device_idx,
+            [[nodiscard]] double frequency_efficient(unsigned int l0_device_idx,
                                        int l0_domain, int l0_domain_idx) const override;
-            double frequency_min(unsigned int l0_device_idx, int l0_domain,
+            [[nodiscard]] double frequency_min(unsigned int l0_device_idx, int l0_domain,
                                  int l0_domain_idx) const override;
-            double frequency_max(unsigned int l0_device_idx, int l0_domain,
+            [[nodiscard]] double frequency_max(unsigned int l0_device_idx, int l0_domain,
                                  int l0_domain_idx) const override;
-            std::vector<double> frequency_supported(unsigned int l0_device_idx,
+            [[nodiscard]] std::vector<double> frequency_supported(unsigned int l0_device_idx,
                                                     int l0_domain,
                                                     int l0_domain_idx) const override;
-            uint32_t frequency_throttle_reasons(unsigned int l0_device_idx, int l0_domain,
+            [[nodiscard]] uint32_t frequency_throttle_reasons(unsigned int l0_device_idx, int l0_domain,
                                                 int l0_domain_idx) const override;
-            std::pair<double, double> frequency_range(unsigned int l0_device_idx,
+            [[nodiscard]] std::pair<double, double> frequency_range(unsigned int l0_device_idx,
                                                       int l0_domain,
                                                       int l0_domain_idx) const override;
-            int temperature_domain_count(unsigned int l0_device_idx,
+            [[nodiscard]] int temperature_domain_count(unsigned int l0_device_idx,
                                          int l0_domain) const override;
-            double temperature_max(unsigned int l0_device_idx, int l0_domain,
+            [[nodiscard]] double temperature_max(unsigned int l0_device_idx, int l0_domain,
                                    int l0_domain_idx) const override;
-            int engine_domain_count(unsigned int l0_device_idx, int domain) const override;
-            std::pair<uint64_t, uint64_t> active_time_pair(unsigned int l0_device_idx,
+            [[nodiscard]] int engine_domain_count(unsigned int l0_device_idx, int domain) const override;
+            [[nodiscard]] std::pair<uint64_t, uint64_t> active_time_pair(unsigned int l0_device_idx,
                                                            int l0_domain, int l0_domain_idx) const override;
-            uint64_t active_time(unsigned int l0_device_idx, int l0_domain,
+            [[nodiscard]] uint64_t active_time(unsigned int l0_device_idx, int l0_domain,
                                  int l0_domain_idx) const override;
-            uint64_t active_time_timestamp(unsigned int l0_device_idx,
+            [[nodiscard]] uint64_t active_time_timestamp(unsigned int l0_device_idx,
                                            int l0_domain, int l0_domain_idx) const override;
-            int power_domain_count(int geopm_domain, unsigned int l0_device_idx,
+            [[nodiscard]] int power_domain_count(int geopm_domain, unsigned int l0_device_idx,
                                    int l0_domain) const override;
-            std::pair<uint64_t, uint64_t> energy_pair(int geopm_domain, unsigned int l0_device_idx,
+            [[nodiscard]] std::pair<uint64_t, uint64_t> energy_pair(int geopm_domain, unsigned int l0_device_idx,
                                                       int l0_domain_idx) const override;
-            uint64_t energy(int geopm_domain, unsigned int l0_device_idx,
+            [[nodiscard]] uint64_t energy(int geopm_domain, unsigned int l0_device_idx,
                             int l0_domain, int l0_domain_idx) const override;
-            uint64_t energy_timestamp(int geopm_domain,
+            [[nodiscard]] uint64_t energy_timestamp(int geopm_domain,
                                       unsigned int l0_device_idx,
                                       int l0_domain,
                                       int l0_domain_idx) const override;
-            int performance_domain_count(unsigned int l0_device_idx,
+            [[nodiscard]] int performance_domain_count(unsigned int l0_device_idx,
                                          int l0_domain) const override;
-            double performance_factor(unsigned int l0_device_idx,
+            [[nodiscard]] double performance_factor(unsigned int l0_device_idx,
                                       int l0_domain, int l0_domain_idx) const override;
 
-            int32_t power_limit_tdp(unsigned int l0_device_idx) const override;
-            int32_t power_limit_min(unsigned int l0_device_idx) const override;
-            int32_t power_limit_max(unsigned int l0_device_idx) const override;
+            [[nodiscard]] int32_t power_limit_tdp(unsigned int l0_device_idx) const override;
+            [[nodiscard]] int32_t power_limit_min(unsigned int l0_device_idx) const override;
+            [[nodiscard]] int32_t power_limit_max(unsigned int l0_device_idx) const override;
 
             void frequency_control(unsigned int l0_device_idx,
                                    int l0_domain,
@@ -89,53 +89,53 @@ namespace geopm
                                             int l0_domain_idx,
                                             double setting) const override;
 
-            int ras_domain_count(unsigned int l0_device_idx,int l0_domain) const override;
-            double ras_reset_count_correctable(unsigned int l0_device_idx,
+            [[nodiscard]] int ras_domain_count(unsigned int l0_device_idx,int l0_domain) const override;
+            [[nodiscard]] double ras_reset_count_correctable(unsigned int l0_device_idx,
                                                int l0_domain,
                                                int l0_domain_idx) const override;
-            double ras_programming_errcount_correctable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_programming_errcount_correctable(unsigned int l0_device_idx,
                                                         int l0_domain,
                                                         int l0_domain_idx) const override;
-            double ras_driver_errcount_correctable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_driver_errcount_correctable(unsigned int l0_device_idx,
                                                    int l0_domain,
                                                    int l0_domain_idx) const override;
-            double ras_compute_errcount_correctable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_compute_errcount_correctable(unsigned int l0_device_idx,
                                                     int l0_domain,
                                                     int l0_domain_idx) const override;
-            double ras_noncompute_errcount_correctable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_noncompute_errcount_correctable(unsigned int l0_device_idx,
                                                        int l0_domain,
                                                        int l0_domain_idx) const override;
-            double ras_cache_errcount_correctable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_cache_errcount_correctable(unsigned int l0_device_idx,
                                                   int l0_domain,
                                                   int l0_domain_idx) const override;
-            double ras_display_errcount_correctable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_display_errcount_correctable(unsigned int l0_device_idx,
                                                     int l0_domain,
                                                     int l0_domain_idx) const override;
-            double ras_reset_count_uncorrectable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_reset_count_uncorrectable(unsigned int l0_device_idx,
                                                  int l0_domain,
                                                  int l0_domain_idx) const override;
-            double ras_programming_errcount_uncorrectable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_programming_errcount_uncorrectable(unsigned int l0_device_idx,
                                                           int l0_domain,
                                                           int l0_domain_idx) const override;
-            double ras_driver_errcount_uncorrectable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_driver_errcount_uncorrectable(unsigned int l0_device_idx,
                                                      int l0_domain,
                                                      int l0_domain_idx) const override;
-            double ras_compute_errcount_uncorrectable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_compute_errcount_uncorrectable(unsigned int l0_device_idx,
                                                       int l0_domain,
                                                       int l0_domain_idx) const override;
-            double ras_noncompute_errcount_uncorrectable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_noncompute_errcount_uncorrectable(unsigned int l0_device_idx,
                                                          int l0_domain,
                                                          int l0_domain_idx) const override;
-            double ras_cache_errcount_uncorrectable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_cache_errcount_uncorrectable(unsigned int l0_device_idx,
                                                     int l0_domain,
                                                     int l0_domain_idx) const override;
-            double ras_display_errcount_uncorrectable(unsigned int l0_device_idx,
+            [[nodiscard]] double ras_display_errcount_uncorrectable(unsigned int l0_device_idx,
                                                       int l0_domain,
                                                       int l0_domain_idx) const override;
-            std::vector<double> metric_sample(unsigned int l0_device_idx,
+            [[nodiscard]] std::vector<double> metric_sample(unsigned int l0_device_idx,
                                               unsigned int l0_domain_idx,
                                               std::string metric_name) const override;
-            uint32_t metric_update_rate(unsigned int l0_device_idx) const override;
+            [[nodiscard]] uint32_t metric_update_rate(unsigned int l0_device_idx) const override;
             void metric_update_rate_control(unsigned int l0_device_idx, uint32_t setting) override;
 
             void metric_read(unsigned int l0_device_idx,
@@ -258,17 +258,17 @@ namespace geopm
             void check_ze_result(ze_result_t ze_result, int error, std::string message,
                                  int line) const;
 
-            std::pair<double, double> frequency_min_max(unsigned int l0_device_idx,
+            [[nodiscard]] std::pair<double, double> frequency_min_max(unsigned int l0_device_idx,
                                                         int l0_domain, int l0_domain_idx) const;
 
-            m_power_limit_s power_limit_default(unsigned int l0_device_idx) const;
-            uint64_t ras_status_helper(unsigned int l0_device_idx,
+            [[nodiscard]] m_power_limit_s power_limit_default(unsigned int l0_device_idx) const;
+            [[nodiscard]] uint64_t ras_status_helper(unsigned int l0_device_idx,
                                        int l0_domain,
                                        int l0_domain_idx,
                                        zes_ras_error_cat_t errorcat,
                                        int errortype) const;
 
-            m_frequency_s frequency_status_helper(unsigned int l0_device_idx,
+            [[nodiscard]] m_frequency_s frequency_status_helper(unsigned int l0_device_idx,
                                                   int l0_domain, int l0_domain_idx) const;
 
             uint32_t m_num_gpu;
@@ -316,7 +316,7 @@ namespace geopm
             void metric_thread_start(void);
             void metric_thread_stop(void);
 
-            double metric_data_convert(zet_typed_value_t data) const;
+            [[nodiscard]] double metric_data_convert(zet_typed_value_t data) const;
     };
 }
 #endif

@@ -29,7 +29,7 @@ namespace geopm
             /// @param [in] agent_name   Name of the agent to look up
             /// @param [in] profile_name Name of the profile to look up
             /// @return The recommended policy for the profile to use with the agent.
-            virtual std::vector<double> get_best(const std::string &agent_name,
+            [[nodiscard]] virtual std::vector<double> get_best(const std::string &agent_name,
                                                  const std::string &profile_name) const = 0;
 
             /// @brief Set the record for the best policy for a profile with an agent.

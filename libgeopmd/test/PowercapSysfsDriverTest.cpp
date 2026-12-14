@@ -127,7 +127,7 @@ TEST_F(PowercapSysfsDriverTest, domain_type_is_correct)
     EXPECT_EQ(GEOPM_DOMAIN_PACKAGE, m_driver->domain_type("POWERCAP::CPU_POWER_LIMIT"))
         << "Domain type for CPU_POWER_LIMIT should be PACKAGE";
     EXPECT_THROW(
-        m_driver->domain_type("INVALID_SIGNAL"),
+        static_cast<void>(m_driver->domain_type("INVALID_SIGNAL")),
         geopm::Exception
     ) << "Should throw an exception for an invalid signal name";
 }
@@ -162,7 +162,7 @@ TEST_F(PowercapSysfsDriverTest, signal_parse_valid_and_invalid_cases)
         << "Signal parse should return NaN for empty input";
 
     EXPECT_THROW(
-        m_driver->signal_parse("INVALID_SIGNAL"),
+        static_cast<void>(m_driver->signal_parse("INVALID_SIGNAL")),
         geopm::Exception
     ) << "Should throw an exception for an invalid signal name";
 }
@@ -181,7 +181,7 @@ TEST_F(PowercapSysfsDriverTest, control_gen_valid_and_invalid_cases)
         << "Control generation should handle negative values correctly";
 
     EXPECT_THROW(
-        m_driver->control_gen("INVALID_CONTROL"),
+        static_cast<void>(m_driver->control_gen("INVALID_CONTROL")),
         geopm::Exception
     ) << "Should throw an exception for an invalid control name";
 }

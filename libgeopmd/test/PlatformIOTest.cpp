@@ -235,9 +235,9 @@ TEST_F(PlatformIOTest, domain_type)
     domain_type = m_platio->control_domain_type("FREQ");
     EXPECT_EQ(GEOPM_DOMAIN_CPU, domain_type);
 
-    GEOPM_EXPECT_THROW_MESSAGE(m_platio->signal_domain_type("INVALID"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_platio->signal_domain_type("INVALID")),
                                GEOPM_ERROR_INVALID, "signal name \"INVALID\" not found");
-    GEOPM_EXPECT_THROW_MESSAGE(m_platio->control_domain_type("INVALID"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_platio->control_domain_type("INVALID")),
                                GEOPM_ERROR_INVALID, "control name \"INVALID\" not found");
 }
 
@@ -802,7 +802,7 @@ TEST_F(PlatformIOTest, agg_function)
     auto mode_func = m_platio->agg_function("MODE");
     EXPECT_EQ(value, mode_func({5, 6, 7}));
 
-    GEOPM_EXPECT_THROW_MESSAGE(m_platio->agg_function("INVALID"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_platio->agg_function("INVALID")),
                                GEOPM_ERROR_INVALID, "unknown signal");
 }
 
@@ -813,7 +813,7 @@ TEST_F(PlatformIOTest, signal_behavior)
     EXPECT_CALL(*m_time_iogroup, signal_behavior("TIME"))
         .WillOnce(Return(expected_behavior));
     EXPECT_EQ(expected_behavior, m_platio->signal_behavior("TIME"));
-    GEOPM_EXPECT_THROW_MESSAGE(m_platio->signal_behavior("INVALID"),
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_platio->signal_behavior("INVALID")),
                                GEOPM_ERROR_INVALID, "unknown signal \"INVALID\"");
 }
 

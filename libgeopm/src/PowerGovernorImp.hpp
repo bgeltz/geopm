@@ -25,9 +25,9 @@ namespace geopm
             void init_platform_io(void) override;
             virtual void sample_platform(void) override;
             void adjust_platform(double node_power_request, double &node_power_actual) override;
-            bool do_write_batch(void) const override;
+            [[nodiscard]] bool do_write_batch(void) const override;
             void set_power_bounds(double min_pkg_power, double max_pkg_power) override;
-            double power_package_time_window(void) const override;
+            [[nodiscard]] double power_package_time_window(void) const override;
         private:
             PlatformIO &m_platform_io;
             const PlatformTopo &m_platform_topo;

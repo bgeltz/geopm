@@ -26,63 +26,63 @@ namespace geopm
             /// @brief Number of metrics aggregated
             ///
             /// @return The number of metrics specified at construction
-            int num_metric(void) const;
+            [[nodiscard]] int num_metric(void) const;
             /// @brief Name of one metrics
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return Name of metric
-            std::string metric_name(int metric_idx) const;
+            [[nodiscard]] std::string metric_name(int metric_idx) const;
             /// @brief Number of non-null values sampled
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return Number of non-null samples
-            uint64_t count(int metric_idx) const;
+            [[nodiscard]] uint64_t count(int metric_idx) const;
             /// @brief First non-null value sampled
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return First value of metric
-            double first(int metric_idx) const;
+            [[nodiscard]] double first(int metric_idx) const;
             /// @brief Last non-null value sampled
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return Last value of metric
-            double last(int metric_idx) const;
+            [[nodiscard]] double last(int metric_idx) const;
             /// @brief Minimum value sampled
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return Minimum value of metric
-            double min(int metric_idx) const;
+            [[nodiscard]] double min(int metric_idx) const;
             /// @brief Maximum value sampled
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return Maximum value of metric
-            double max(int metric_idx) const;
+            [[nodiscard]] double max(int metric_idx) const;
             /// @brief Mean value sampled
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return Mean value of metric
-            double mean(int metric_idx) const;
+            [[nodiscard]] double mean(int metric_idx) const;
             /// @brief Estimate of standard deviation
             ///
             /// @param [in] metric_idx Index of the metric as specified at
             ///             construction
             ///
             /// @return Standard deviation estimate of metric
-            double std(int metric_idx) const;
+            [[nodiscard]] double std(int metric_idx) const;
             /// @brief Reset all aggregated statistics
             void reset(void);
             /// @brief Update statistics with new sample

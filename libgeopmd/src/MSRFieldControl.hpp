@@ -40,7 +40,7 @@ namespace geopm
             void restore(void) override;
             void add_save_restore_context(int);
         private:
-            uint64_t encode(double value) const;
+            [[nodiscard]] uint64_t encode(double value) const;
 
             std::shared_ptr<MSRIO> m_msrio;
             int m_save_restore_ctx;

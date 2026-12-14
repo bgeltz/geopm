@@ -80,11 +80,11 @@ namespace geopm
             ///        created.
             static int main(int argc, char **argv);
             static void main(int client_pid, std::istream &input_stream);
-            virtual int server_pid(void) const = 0;
+            [[nodiscard]] virtual int server_pid(void) const = 0;
             /// @return The key used to identify the server
             ///        connection: a substring in interprocess shared
             ///        memory keys used for communication.
-            virtual std::string server_key(void) const = 0;
+            [[nodiscard]] virtual std::string server_key(void) const = 0;
             /// @brief Returns true if the batch server is running
             virtual bool is_active(void) = 0;
             virtual void run_batch(void) = 0;
@@ -115,8 +115,8 @@ namespace geopm
             BatchServerImp(const BatchServerImp &other) = delete;
             BatchServerImp &operator=(const BatchServerImp &other) = delete;
             virtual ~BatchServerImp();
-            int server_pid(void) const override;
-            std::string server_key(void) const override;
+            [[nodiscard]] int server_pid(void) const override;
+            [[nodiscard]] std::string server_key(void) const override;
             bool is_active(void) override;
             void run_batch(void) override;
             void create_shmem(void) override;

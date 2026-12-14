@@ -91,7 +91,7 @@ namespace geopm
                                                    m_num_send_up, m_num_send_down));
         }
         for (; level < root_level; ++level) {
-            comm_cart->split(Comm::M_SPLIT_COLOR_UNDEFINED, 0);
+            static_cast<void>(comm_cart->split(Comm::M_SPLIT_COLOR_UNDEFINED, 0));
         }
         return result;
     }

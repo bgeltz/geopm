@@ -766,9 +766,9 @@ TEST_F(MSRIOTest, read_batch)
     ASSERT_LT(0u, sample_idx1.size());
 
     // sample without read_batch is an error
-    GEOPM_EXPECT_THROW_MESSAGE(m_msrio->sample(sample_idx0[0]), GEOPM_ERROR_INVALID,
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_msrio->sample(sample_idx0[0])), GEOPM_ERROR_INVALID,
                                "cannot call sample() before read_batch()");
-    GEOPM_EXPECT_THROW_MESSAGE(m_msrio->sample(sample_idx1[0], sec_batch_ctx), GEOPM_ERROR_INVALID,
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_msrio->sample(sample_idx1[0], sec_batch_ctx)), GEOPM_ERROR_INVALID,
                                "cannot call sample() before read_batch()");
 
     // Act like each operation reads the requested byte count

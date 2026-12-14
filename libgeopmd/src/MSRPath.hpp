@@ -16,8 +16,8 @@ namespace geopm
             MSRPath();
             MSRPath(int driver_type);
             virtual ~MSRPath() = default;
-            virtual std::string msr_path(int cpu_idx) const;
-            virtual std::string msr_batch_path(void) const;
+            [[nodiscard]] virtual std::string msr_path(int cpu_idx) const;
+            [[nodiscard]] virtual std::string msr_batch_path(void) const;
         private:
             const int m_driver_type;
     };

@@ -18,13 +18,13 @@ namespace geopm
             Scheduler() = default;
             virtual ~Scheduler() = default;
             static std::unique_ptr<Scheduler> make_unique(void);
-            virtual int num_cpu(void) const = 0;
-            virtual int get_cpu(void) const = 0;
-            virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
+            [[nodiscard]] virtual int num_cpu(void) const = 0;
+            [[nodiscard]] virtual int get_cpu(void) const = 0;
+            [[nodiscard]] virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
                 proc_cpuset(void) const = 0;
-            virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
+            [[nodiscard]] virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
                 proc_cpuset(int pid) const = 0;
-            virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
+            [[nodiscard]] virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
                 woomp(int pid) const = 0;
     };
 
@@ -33,13 +33,13 @@ namespace geopm
         public:
             SchedulerImp();
             virtual ~SchedulerImp() = default;
-            virtual int num_cpu(void) const override;
-            virtual int get_cpu(void) const override;
-            virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
+            [[nodiscard]] virtual int num_cpu(void) const override;
+            [[nodiscard]] virtual int get_cpu(void) const override;
+            [[nodiscard]] virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
                 proc_cpuset(void) const override;
-            virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
+            [[nodiscard]] virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
                 proc_cpuset(int pid) const override;
-            virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
+            [[nodiscard]] virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
                 woomp(int pid) const override;
         private:
             const int m_num_cpu;

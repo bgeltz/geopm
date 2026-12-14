@@ -91,14 +91,14 @@ TEST_F(TreeCommTest, geometry)
         EXPECT_EQ(m_fan_out[m_fan_out.size() - level - 1], m_tree_comm->level_size(level));
     }
     // errors
-    GEOPM_EXPECT_THROW_MESSAGE(m_tree_comm->level_rank(-1), GEOPM_ERROR_LEVEL_RANGE,
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_tree_comm->level_rank(-1)), GEOPM_ERROR_LEVEL_RANGE,
                                "level_rank");
-    GEOPM_EXPECT_THROW_MESSAGE(m_tree_comm->level_rank(10), GEOPM_ERROR_LEVEL_RANGE,
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_tree_comm->level_rank(10)), GEOPM_ERROR_LEVEL_RANGE,
                                "level_rank");
 
-    GEOPM_EXPECT_THROW_MESSAGE(m_tree_comm->level_size(-1), GEOPM_ERROR_LEVEL_RANGE,
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_tree_comm->level_size(-1)), GEOPM_ERROR_LEVEL_RANGE,
                                "level_size");
-    GEOPM_EXPECT_THROW_MESSAGE(m_tree_comm->level_size(10), GEOPM_ERROR_LEVEL_RANGE,
+    GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(m_tree_comm->level_size(10)), GEOPM_ERROR_LEVEL_RANGE,
                                "level_size");
 }
 

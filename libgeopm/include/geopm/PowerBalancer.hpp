@@ -38,11 +38,11 @@ namespace geopm
             ///        power budget across all compute nodes is
             ///        maintained.
             /// @return The current value of the power cap.
-            virtual double power_cap(void) const = 0;
+            [[nodiscard]] virtual double power_cap(void) const = 0;
             /// @brief Returns the current power limit prescribed for
             ///        this node.
             /// @return The current power limit in units of Watts.
-            virtual double power_limit(void) const = 0;
+            [[nodiscard]] virtual double power_limit(void) const = 0;
             /// @brief Notify power balancer that a new limit has been
             ///        set with the governor.
             /// @param limit limit that was set.
@@ -60,7 +60,7 @@ namespace geopm
             virtual bool is_runtime_stable(double measured_runtime) = 0;
             /// @brief Return the expected execution time of an application
             ///        epoch under the current power limit.
-            virtual double runtime_sample(void) const = 0;
+            [[nodiscard]] virtual double runtime_sample(void) const = 0;
             /// @brief Sample the measured runtimes under the current
             ///        power cap in the first phase of execution.
             ///        This measurement will be aggregated across all

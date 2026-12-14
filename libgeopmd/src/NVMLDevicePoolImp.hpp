@@ -16,28 +16,28 @@ namespace geopm
         public:
             NVMLDevicePoolImp(const int num_cpu);
             virtual ~NVMLDevicePoolImp();
-            virtual int num_gpu(void) const override;
-            virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
+            [[nodiscard]] virtual int num_gpu(void) const override;
+            [[nodiscard]] virtual std::unique_ptr<cpu_set_t, std::function<void(cpu_set_t *)> >
                 cpu_affinity_ideal_mask(int gpu_idx) const override;
-            virtual uint64_t frequency_status_sm(int gpu_idx) const override;
-            virtual std::vector<unsigned int> frequency_supported_sm(int gpu_idx) const override;
-            virtual uint64_t utilization(int gpu_idx) const override;
-            virtual uint64_t power(int gpu_idx) const override;
-            virtual uint64_t power_limit(int gpu_idx) const override;
-            virtual uint64_t frequency_status_mem(int gpu_idx) const override;
-            virtual uint64_t throttle_reasons(int gpu_idx) const override;
-            virtual uint64_t temperature(int gpu_idx) const override;
-            virtual uint64_t energy(int gpu_idx) const override;
-            virtual uint64_t performance_state(int gpu_idx) const override;
-            virtual uint64_t throughput_rx_pcie(int gpu_idx) const override;
-            virtual uint64_t throughput_tx_pcie(int gpu_idx) const override;
-            virtual uint64_t utilization_mem(int gpu_idx) const override;
-            virtual std::vector<int> active_process_list(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t frequency_status_sm(int gpu_idx) const override;
+            [[nodiscard]] virtual std::vector<unsigned int> frequency_supported_sm(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t utilization(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t power(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t power_limit(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t frequency_status_mem(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t throttle_reasons(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t temperature(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t energy(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t performance_state(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t throughput_rx_pcie(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t throughput_tx_pcie(int gpu_idx) const override;
+            [[nodiscard]] virtual uint64_t utilization_mem(int gpu_idx) const override;
+            [[nodiscard]] virtual std::vector<int> active_process_list(int gpu_idx) const override;
 
             virtual void frequency_control_sm(int gpu_idx, int min_freq, int max_freq) const override;
             virtual void frequency_reset_control(int gpu_idx) const override;
             virtual void power_control(int gpu_idx, int setting) const override;
-            virtual bool is_privileged_access(void) const override;
+            [[nodiscard]] virtual bool is_privileged_access(void) const override;
             virtual void reset(void) override;
 
         private:

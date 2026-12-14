@@ -36,7 +36,7 @@ namespace geopm
             virtual void wait(void) = 0;
             /// @brief Get the period for the waiter
             /// @return The duration of the wait
-            virtual double period(void) const = 0;
+            [[nodiscard]] virtual double period(void) const = 0;
     };
 
     /// @brief Class to support a periodic wait loop based on
@@ -49,7 +49,7 @@ namespace geopm
             void reset(void) override;
             void reset(double period) override;
             void wait(void) override;
-            double period(void) const override;
+            [[nodiscard]] double period(void) const override;
         private:
             double m_period;
             geopm_time_s m_time_target;

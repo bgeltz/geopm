@@ -40,7 +40,7 @@ namespace geopm
 
             /// @brief Number of GPUs that support DCGM on the platform.
             /// @return Number of GPUs supported by DCGM.
-            virtual int num_device() const = 0;
+            [[nodiscard]] virtual int num_device() const = 0;
             /// @brief Get the value for the provided geopm_field_id.
             ///
             /// This value should not change unless update_field_value
@@ -52,7 +52,7 @@ namespace geopm
             /// @param [in] field_id One of the m_field_id_e values
             ///
             /// @return The value for the specified field
-            virtual double sample(int gpu_idx, int field_id) const = 0;
+            [[nodiscard]] virtual double sample(int gpu_idx, int field_id) const = 0;
 
             /// @brief Query DCGM for the latest value for an GPU.
             ///        Note that this is the last value DCGM cached.  This

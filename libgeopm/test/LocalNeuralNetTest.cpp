@@ -90,7 +90,7 @@ TEST_F(LocalNeuralNetTest, test_bad_dimensions)
     {
         LocalNeuralNetImp net({m_fake_layer1, m_fake_layer2});
 
-        GEOPM_EXPECT_THROW_MESSAGE(net.forward(m_inp4),
+        GEOPM_EXPECT_THROW_MESSAGE(static_cast<void>(net.forward(m_inp4)),
                                    GEOPM_ERROR_INVALID,
                                    "Input vector dimension is incompatible");
     }
