@@ -15,6 +15,7 @@ Checks: >
   modernize-replace-auto-ptr,
   cppcoreguidelines-pro-type-reinterpret-cast,
   misc-const-correctness,
+  modernize-use-nodiscard,
   bugprone-signed-char-misuse,
   modernize-use-std-format,
   modernize-macro-to-enum
