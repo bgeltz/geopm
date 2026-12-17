@@ -648,6 +648,20 @@ class TestPlatformService(unittest.TestCase):
         mock_stderr.assert_called_once_with(f'Warning: <geopm-service>: Releasing application profile lock held by PID {holder_pid}, which is no longer running\n')
         self.assertEqual(client_pid, self._get_profiler_lock())
 
+    def test_check_client(self):
+        client_pid = 1234
+        with mock.patch('geopmdpy.service.PlatformService._close_session_completely') as mock_close_sess, \
+             mock.patch('psutil.pid_exists', return_value=True):
+            self._mock_active_sessions.get_clients.return_value = []
+            self.assertFalse(self._platform_service.check_client(client_pid))
+            self._mock_active_sessions.get_clients.return_value = [client_pid]
+            self.assertTrue(self._platform_service.check_client(client_pid))
+            mock_close_sess.assert_not_called()
+        with mock.patch('geopmdpy.service.PlatformService._close_session_completely') as mock_close_sess, \
+             mock.patch('psutil.pid_exists', return_value=False):
+            self.assertFalse(self._platform_service.check_client(client_pid))
+            mock_close_sess.assert_called_once_with(client_pid)
+
     def test_get_cache(self):
         topo = mock.MagicMock()
         topo_service = TopoService(topo=topo)

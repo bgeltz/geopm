@@ -688,9 +688,9 @@ class PlatformService(object):
         except KeyError as ex:
             result = ex
         else:
-            _, stderr_data = subp.communicate()
+            subp.communicate()
             if subp.returncode != 0:
-                sys.stderr.write(f'Warning: <geopm-service>: Batch server returned non-zero exit code: "{subp.returncode}" stderr: "{stderr_data}".\n')
+                sys.stderr.write(f'Warning: <geopm-service>: Batch server returned non-zero exit code: "{subp.returncode}".\n')
         return result
 
     def read_signal(self, client_pid, signal_name, domain, domain_idx):
@@ -963,8 +963,10 @@ class PlatformService(object):
         or ends without closing all sessions.
 
         """
-        if (client_pid in self._active_sessions.get_clients() and
-            not psutil.pid_exists(client_pid)):
+        if client_pid not in self._active_sessions.get_clients():
+            # Stop watching a PID without a session
+            return False
+        if not psutil.pid_exists(client_pid):
             self._close_session_completely(client_pid)
             return False
         return True
